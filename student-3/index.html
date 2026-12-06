@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILD MUSCLE TO WIN!</title>
+
+  <style>
+    @font-face {
+      font-family: 'gymFont';
+      src: url('gymFont.otf');
+    }
+    
+    body {
+      background-color: #d7d6d6;
+      font-family: Arial, sans-serif;
+      color: rgb(8, 25, 40);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 16px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    h1 {
+      color: #050727;
+      margin-top: 0;
+      margin-bottom: 32px;
+      font-family: 'gymFont', sans-serif;
+      text-align: center;
+    }
+
+    .output-box {
+      background-color: #29a9e0;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      min-height: 70px;
+    }
+    
+    .stats-box {
+      background-color: #1a7eb3;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    #text {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    button {
+      padding: 17px 40px;
+      margin-right: 10px;
+      background-color: #3026e5;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: aliceblue;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #7b4aee;
+    }
+
+    button:disabled {
+      background-color: #444;
+      color: #888;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <p style="margin-bottom: 0;"><strong>AT THE GYM</strong></p>
+  <h1>DO A REP TO GAIN MUSCLE!</h1>
+
+  <div class="output-box">
+    <img id="sceneGif" src="gym.gif" alt="Game Scene" style="max-width: 100%; border-radius: 8px; margin-bottom: 15px;">
+
+    <p id="text">Loading game...</p>
+    
+    <div class="stats-box">
+      Health: <span id="hlthDisplay">10</span> | 
+      Hunger: <span id="hngrDisplay">10</span> | 
+      Muscle: <span id="mscDisplay">0</span>
+    </div>
+  </div>
+
+  <button id="btnA">Do a rep</button>
+  <button id="btnB">Rest</button>
+
+  <script>
+let outputText = document.getElementById("text");
+let buttonA = document.getElementById("btnA");
+let buttonB = document.getElementById("btnB");
+let sceneImage = document.getElementById("sceneGif");
+let healthDisplay = document.getElementById("hlthDisplay");
+let hungerDisplay = document.getElementById("hngrDisplay");
+let muscleDisplay = document.getElementById("mscDisplay");
+
+// Initial Values
+let healthScore = 10;
+let hungerScore = 10;
+let muscleScore = 0;
+let sceneNumber = 1; // 1 = Gym/Workout, 2 = Eating
+
+// Beginning text
+updateUI("You are at the gym looking at a bench press.", "Do a rep", "Rest");
+
+// --- BUTTON A ---
+buttonA.onclick = function () {
+  if (sceneNumber === 1) {
+    // SCENE 1
+    if (hungerScore < 3) {
+      updateUI("You don't have enough hunger to do a rep! You must rest.", "Do a rep", "Rest");
+      return; 
+    }
+    muscleScore = muscleScore + 2;
+    hungerScore = hungerScore - 3;
+    checkHungerAndHealth("You do a solid rep.");
+    
+  } else if (sceneNumber === 2) {
+    // SCENE 2
+    hungerScore = hungerScore + 4;
+    healthScore = healthScore - 2;
+    checkHealthDirectly("You smash some fast food.");
+  }
+};
+
+// --- BUTTON B ---
+buttonB.onclick = function () {
+  if (sceneNumber === 1) {
+    // SCENE 1
+    muscleScore = muscleScore - 1;
+    checkHungerAndHealth("You take a quick rest.");
+    
+  } else if (sceneNumber === 2) {
+    // SCENE 2
+    hungerScore = hungerScore + 3;
+    healthScore = healthScore - 1;
+    checkHealthDirectly("You eat a healthy home-made meal.");
+  }
+};
+
+// When hunger is low 
+function checkHungerAndHealth(actionMessage) {
+  if (hungerScore < 3) {
+    sceneNumber = 2;
+    updateUI(actionMessage + " You are starving! Choose a meal.", "Eat fast food", "Eat home-made meal");
+  } else {
+    if (healthScore <= 0) {
+      checkScore();
+    } else {
+      healthScore = healthScore - 1; 
+      sceneNumber = 1;
+      updateUI(actionMessage + " You prepare for another set. (Health -1)", "Do a rep", "Rest");
+    }
+  }
+}
+
+// Path from eating to main loop
+function checkHealthDirectly(actionMessage) {
+  if (healthScore <= 0) {
+    checkScore();
+  } else {
+    sceneNumber = 1;
+    updateUI(actionMessage + " You head back to the bench.", "Do a rep", "Rest");
+  }
+}
+
+// Win / lose
+function checkScore() {
+  if (muscleScore >= 18) {
+    outputText.innerHTML = "You collapse from exhaustion... but YOU WIN!<br><br>Final Score - Muscle: " + muscleScore;
+    sceneImage.src = "gym.gif";
+  } else {
+    outputText.innerHTML = "You collapse from exhaustion... YOU LOSE!<br><br>Final Score - Muscle: " + muscleScore;
+  }
+  // Disable buttons
+  buttonA.disabled = true;
+  buttonB.disabled = true;
+}
+
+function updateUI(message, btnAText, btnBText, gifSource) {
+  outputText.innerHTML = message;
+  healthDisplay.textContent = healthScore;
+  hungerDisplay.textContent = hungerScore;
+  muscleDisplay.textContent = muscleScore;
+  buttonA.textContent = btnAText;
+  buttonB.textContent = btnBText;
+  
+  if (gifSource) {
+    sceneImage.src = gifSource;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input to Output</title>
+
+  <style>
+    body {
+      background-color: #262626;
+      font-family: Arial, sans-serif;
+      color: aliceblue;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 16px;
+      line-height: 1.5;
+    }
+
+    h1 {
+      color: #45BFBF;
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+
+    .output-box {
+      background-color: #333333;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      min-height: 70px;
+    }
+
+    #text {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    button {
+      padding: 12px 18px;
+      margin-right: 10px;
+      background-color: #0C7D74;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: aliceblue;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #11998e;
+    }
+  </style>
+</head>
+
+<body>
+  <p style="margin-bottom: 0;"><strong>PROGRAMMING INTRO:</strong></p>
+  <h1>Input → Process → Output</h1>
+
+  <div class="output-box">
+    <p id="text">Nothing happens yet. Click a button to change the output. <br>You enter a dungeon armed with a basic weapon, ready to battle monsters, earn gold and unlock the final boss.</p>
+  </div>
+
+  <button id="btnA">Choice A</button>
+  <button id="btnB">Choice B</button>
+
+  <script>
+let outputText = document.getElementById("text");
+let btnA = document.getElementById("btnA");
+let btnB = document.getElementById("btnB");
+
+let health = 10;
+let maxHealth = 10;
+let gold = 0;
+let round = 1;
+let monsterHealth = 3;
+let weaponDamage = 1;
+let hasKey = false;
+let mode = "fight";
+let shopItem = 0;
+
+function startRound(n) {
+  round = n;
+  if (round === 1) { monsterHealth = 3; }
+  else if (round === 2) { monsterHealth = 4; }
+  else if (round === 3) { monsterHealth = 5; }
+  else if (round === 4) { monsterHealth = 6; }
+  else if (round === "boss") { monsterHealth = 12; }
+}
+
+function checkEndings() {
+  if (health <= 0) {
+    outputText.textContent = "You died. Game over.";
+    btnA.disabled = true;
+  }
+}
+
+function attack() {
+  monsterHealth = monsterHealth - weaponDamage;
+
+  if (monsterHealth <= 0) {
+    if (round === "boss") {
+      outputText.textContent = "You defeated the boss! You win!";
+      btnA.disabled = true;
+      return;
+    }
+
+    let reward = round * 2 + 2;
+    gold = gold + reward;
+
+    if (round === 4 && hasKey === true) {
+      outputText.textContent = "Orc defeated! +" + reward + " gold. The boss appears!";
+      startRound("boss");
+    } else if (round === 4 && hasKey === false) {
+      outputText.textContent = "Orc defeated! +" + reward + " gold. Buy the key to face the boss.";
+      startRound(4);
+    } else {
+      outputText.textContent = "Monster defeated! +" + reward + " gold.";
+      startRound(round + 1);
+    }
+  } else {
+    health = health - 1;
+    outputText.textContent = "You hit it. It hits back. Health: " + health;
+  }
+
+  checkEndings();
+}
+
+function shopAction() {
+  if (shopItem === 0) {
+    if (gold >= 8) {
+      gold = gold - 8;
+      weaponDamage = weaponDamage + 1;
+      outputText.textContent = "Bought a better weapon! Damage: " + weaponDamage;
+    } else {
+      outputText.textContent = "Not enough gold for a weapon (needs 8).";
+    }
+  } else if (shopItem === 1) {
+    if (gold >= 5 && health < maxHealth) {
+      gold = gold - 5;
+      health = health + 2;
+      outputText.textContent = "You drink a potion. Health: " + health;
+    } else {
+      outputText.textContent = "Can't buy a potion right now.";
+    }
+  } else if (shopItem === 2) {
+    if (gold >= 20 && hasKey === false) {
+      gold = gold - 20;
+      hasKey = true;
+      outputText.textContent = "You bought the key! The boss is unlocked.";
+    } else {
+      outputText.textContent = "Can't buy the key right now.";
+    }
+  }
+
+  shopItem = shopItem + 1;
+  if (shopItem > 2) {
+    shopItem = 0;
+  }
+}
+
+function goToShop() {
+  mode = "shop";
+  btnA.textContent = "Buy / next item";
+  btnB.textContent = "Back to fight";
+  outputText.textContent = "Shop - press A to try buying the next item (weapon, potion, key). Gold: " + gold;
+}
+
+function goToFight() {
+  mode = "fight";
+  btnA.textContent = "Choice A";
+  btnB.textContent = "Choice B";
+  outputText.textContent = "Round: " + round + " Health: " + health + " Gold: " + gold + " Monster HP: " + monsterHealth;
+}
+
+btnA.onclick = function () {
+  if (mode === "fight") { attack(); } else { shopAction(); }
+};
+
+btnB.onclick = function () {
+  if (mode === "fight") { goToShop(); } else { goToFight(); }
+};
+
+startRound(1);
+  </script>
+</body>
+</html>
+
+ 
+ 	

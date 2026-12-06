@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input to Output</title>
+
+  <style>
+    body {
+      background-color: #262626;
+      font-family: Arial, sans-serif;
+      color: aliceblue;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 16px;
+      line-height: 1.5;
+    }
+
+    h1 {
+      color: #45BFBF;
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+
+    .output-box {
+      background-color: #333333;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      min-height: 70px;
+    }
+
+    #text {
+      font-size: 20px;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    button {
+      padding: 12px 18px;
+      margin-right: 10px;
+      background-color: #0C7D74;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: aliceblue;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #11998e;
+    }
+
+    button:disabled {
+      background-color: #555555;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <p style="margin-bottom: 0;"><strong>PROGRAMMING INTRO:</strong></p>
+
+  <h1>Input → Process → Output</h1>
+
+  <div class="output-box">
+    <p id="text">Nothing happens yet. Click a button to change the output.</p>
+  </div>
+
+  <button id="btnA">Choice A</button>
+  <button id="btnB">Choice B</button>
+
+  <script>
+let outputText = document.getElementById("text");
+let buttonA = document.getElementById("btnA");
+let buttonB = document.getElementById("btnB");
+
+let health = 3;
+let maxHealth = 5;
+let gold = 0;
+let potions = 0;
+let sceneNumber = 1;
+let gameOver = false;
+
+
+// ==========================
+// UPDATE BUTTONS
+// ==========================
+
+function updateButtons() {
+
+  if (sceneNumber === 1) {
+
+    buttonA.textContent = "Fight the wolf";
+    buttonB.textContent = "Sneak past";
+
+  } else if (sceneNumber === 2) {
+
+    buttonA.textContent = "Search the camp";
+    buttonB.textContent = "Rest by the fire";
+
+  } else if (sceneNumber === 3) {
+
+    buttonA.textContent = "Buy Potion (5 Gold)";
+    buttonB.textContent = "Leave Shop";
+  }
+}
+
+
+// ==========================
+// CHECK GAME STATUS
+// ==========================
+
+function checkGameStatus() {
+
+  // Player loses
+  if (health <= 0) {
+
+    health = 0;
+
+    outputText.textContent =
+      "You collapse from your wounds. Game over!\n\n" +
+      "Health: " + health +
+      " | Gold: " + gold +
+      " | Potions: " + potions;
+
+    buttonA.disabled = true;
+    buttonB.disabled = true;
+
+    gameOver = true;
+
+    return true;
+  }
+
+
+  // Player wins
+  if (gold >= 20) {
+
+    outputText.textContent =
+      "You collect 20 gold and become a legendary adventurer! You win!\n\n" +
+      "Health: " + health +
+      " | Gold: " + gold +
+      " | Potions: " + potions;
+
+    buttonA.disabled = true;
+    buttonB.disabled = true;
+
+    gameOver = true;
+
+    return true;
+  }
+
+  return false;
+}
+
+
+// ==========================
+// BUTTON A
+// ==========================
+
+buttonA.onclick = function () {
+
+  if (gameOver) return;
+
+
+  // ==========================
+  // SCENE 1: FIGHT WOLF
+  // ==========================
+
+  if (sceneNumber === 1) {
+
+    health = health - 1;
+    gold = gold + 2;
+
+    if (Math.random() < 0.3) {
+
+      gold = gold + 3;
+
+      outputText.textContent =
+        "You defeat the wolf!\n" +
+        "You also find a hidden pouch of 3 gold!\n\n" +
+        "Health: " + health +
+        " | Gold: " + gold +
+        " | Potions: " + potions;
+
+    } else {
+
+      outputText.textContent =
+        "You fight the wolf and win!\n\n" +
+        "Health: " + health +
+        " | Gold: " + gold +
+        " | Potions: " + potions;
+    }
+
+    sceneNumber = 2;
+
+    updateButtons();
+  }
+
+
+  // ==========================
+  // SCENE 2: SEARCH CAMP
+  // ==========================
+
+  else if (sceneNumber === 2) {
+
+    health = health - 1;
+    gold = gold + 2;
+
+    outputText.textContent =
+      "You search the abandoned camp.\n" +
+      "You cut your hand, but find 2 gold!\n\n" +
+      "Health: " + health +
+      " | Gold: " + gold +
+      " | Potions: " + potions;
+
+    sceneNumber = 3;
+
+    updateButtons();
+  }
+
+
+  // ==========================
+  // SCENE 3: BUY POTION
+  // ==========================
+
+  else if (sceneNumber === 3) {
+
+    if (gold >= 5) {
+
+      gold = gold - 5;
+      potions = potions + 1;
+
+      outputText.textContent =
+        "You bought a health potion!\n" +
+        "The potion has been added to your inventory.\n\n" +
+        "Health: " + health +
+        " | Gold: " + gold +
+        " | Potions: " + potions;
+
+    } else {
+
+      outputText.textContent =
+        "You don't have enough gold for a potion!\n\n" +
+        "You need 5 gold.\n" +
+        "You currently have " + gold + " gold.";
+    }
+
+    updateButtons();
+  }
+
+  checkGameStatus();
+};
+
+
+// ==========================
+// BUTTON B
+// ==========================
+
+buttonB.onclick = function () {
+
+  if (gameOver) return;
+
+
+  // ==========================
+  // SCENE 1: SNEAK PAST WOLF
+  // ==========================
+
+  if (sceneNumber === 1) {
+
+    gold = gold + 1;
+
+    outputText.textContent =
+      "You carefully sneak past the wolf.\n" +
+      "You find 1 gold on the ground!\n\n" +
+      "Health: " + health +
+      " | Gold: " + gold +
+      " | Potions: " + potions;
+
+    sceneNumber = 2;
+
+    updateButtons();
+  }
+
+
+  // ==========================
+  // SCENE 2: REST
+  // ==========================
+
+  else if (sceneNumber === 2) {
+
+    health = health + 1;
+
+    if (health > maxHealth) {
+      health = maxHealth;
+    }
+
+    outputText.textContent =
+      "You rest beside the fire and recover some health.\n\n" +
+      "Health: " + health +
+      " | Gold: " + gold +
+      " | Potions: " + potions;
+
+    sceneNumber = 3;
+
+    updateButtons();
+  }
+
+
+  // ==========================
+  // SCENE 3: LEAVE SHOP
+  // ==========================
+
+  else if (sceneNumber === 3) {
+
+    outputText.textContent =
+      "You leave the mysterious shop and continue your adventure.\n\n" +
+      "Health: " + health +
+      " | Gold: " + gold +
+      " | Potions: " + potions;
+
+    sceneNumber = 1;
+
+    updateButtons();
+  }
+
+  checkGameStatus();
+};
+
+
+// ==========================
+// USE POTION
+// ==========================
+
+// Press the P key to use a potion
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key.toLowerCase() === "p") {
+
+    if (gameOver) return;
+
+    if (potions <= 0) {
+
+      outputText.textContent =
+        "You don't have any potions!\n\n" +
+        "Health: " + health +
+        " | Gold: " + gold +
+        " | Potions: " + potions;
+
+      return;
+    }
+
+    if (health >= maxHealth) {
+
+      outputText.textContent =
+        "Your health is already full!\n" +
+        "You should save the potion for later.\n\n" +
+        "Health: " + health +
+        " | Gold: " + gold +
+        " | Potions: " + potions;
+
+      return;
+    }
+
+    // Use the potion
+    potions = potions - 1;
+    health = health + 2;
+
+    // Make sure health doesn't go above maximum
+    if (health > maxHealth) {
+      health = maxHealth;
+    }
+
+    outputText.textContent =
+      "You drink a health potion!\n" +
+      "You recover 2 health.\n\n" +
+      "Health: " + health +
+      " | Gold: " + gold +
+      " | Potions: " + potions;
+  }
+});
+
+
+// ==========================
+// START GAME
+// ==========================
+
+outputText.textContent =
+  "You enter a dark forest. A wolf blocks your path!\n\n" +
+  "Health: " + health +
+  " | Gold: " + gold +
+  " | Potions: " + potions;
+
+updateButtons();
+  </script>
+
+</body>
+</html>
