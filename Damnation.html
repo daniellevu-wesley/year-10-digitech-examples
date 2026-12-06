@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<!-- saved from url=(0150)file:///C:/Users/Danielle.Vu/AppData/Local/Temp/%7B7B7609E4-ECD9-4431-B6BD-AAA89F58D7D3%7D/%7B48D7DB1D-9D6A-4AE8-8EB4-7EAD264538CB%7D/Damned%20V3.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Damnation V2</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Merriweather:wght@300;400&display=swap');
+
+    body {
+        background: radial-gradient(circle at center, #1a1a24 0%, #050505 100%);
+        color: #d8d8d8;
+        font-family: 'Merriweather', serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+    }
+
+    #game {
+        width: 800px;
+        height: 600px;
+        background: rgba(15, 15, 20, 0.95);
+        padding: 40px;
+        border-radius: 4px;
+        border: 1px solid #3a0000;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(58, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Cinzel', serif;
+        color: #c42020;
+        text-align: center;
+        margin-top: 0;
+    }
+
+    #story {
+        font-size: 18px;
+        line-height: 1.6;
+        white-space: pre-line;
+        min-height: 250px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #333;
+        padding-bottom: 20px;
+    }
+
+    #choices {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    button.choice-btn {
+        background: linear-gradient(to right, #111, #222);
+        color: #aaa;
+        padding: 15px;
+        font-size: 16px;
+        font-family: 'Cinzel', serif;
+        cursor: pointer;
+        border: 1px solid #444;
+        border-radius: 3px;
+        text-align: left;
+        transition: all 0.3s ease;
+    }
+
+    button.choice-btn:hover {
+        background: linear-gradient(to right, #3a0000, #222);
+        color: #fff;
+        border-color: #c42020;
+        box-shadow: 0 0 10px rgba(196, 32, 32, 0.3);
+    }
+
+    #stats {
+        margin-top: 20px;
+        padding-top: 15px;
+        color: #888;
+        font-size: 14px;
+        font-family: 'Cinzel', serif;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #333;
+    }
+
+    /* Index / Codex Button */
+    #index-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #111;
+        border: 1px solid #c42020;
+        color: #c42020;
+        font-family: 'Cinzel', serif;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 3px;
+        display: none;
+        z-index: 10;
+        transition: all 0.3s;
+    }
+
+    #index-btn:hover {
+        background: #3a0000;
+        color: white;
+    }
+
+    .pulse {
+        animation: pulse-anim 1.5s infinite;
+    }
+
+    @keyframes pulse-anim {
+        0% { box-shadow: 0 0 0 0 rgba(196, 32, 32, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(196, 32, 32, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(196, 32, 32, 0); }
+    }
+
+    /* UI Modals & Popups */
+    .modal-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(10, 10, 15, 0.98);
+        z-index: 100;
+        display: none;
+        flex-direction: column;
+        padding: 40px;
+        box-sizing: border-box;
+    }
+
+    .tutorial-popup {
+        position: absolute;
+        top: 10%; left: 15%; width: 70%;
+        background: rgba(20, 20, 30, 0.95);
+        border: 1px solid #c42020;
+        padding: 25px;
+        color: #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+        display: none;
+        z-index: 200;
+        box-shadow: 0 0 20px rgba(0,0,0,1);
+        text-align: center;
+    }
+
+    .close-btn {
+        background: #c42020;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-family: 'Cinzel', serif;
+        margin-top: 15px;
+    }
+
+    .tabs {
+        display: flex;
+        gap: 20px;
+        border-bottom: 1px solid #444;
+        margin-bottom: 20px;
+    }
+
+    .tab {
+        padding: 10px 20px;
+        cursor: pointer;
+        font-family: 'Cinzel', serif;
+        color: #666;
+    }
+
+    .tab.active {
+        color: #c42020;
+        border-bottom: 2px solid #c42020;
+    }
+
+    .index-content {
+        display: flex;
+        height: 80%;
+        gap: 20px;
+    }
+
+    .entity-list {
+        width: 30%;
+        border-right: 1px solid #333;
+        overflow-y: auto;
+    }
+
+    .entity-item {
+        padding: 10px;
+        cursor: pointer;
+        border-bottom: 1px solid #222;
+        transition: 0.2s;
+    }
+
+    .entity-item:hover { color: #c42020; }
+    .entity-item.locked { color: #444; cursor: not-allowed; }
+
+    .entity-details {
+        width: 70%;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .entity-stat {
+        margin: 5px 0;
+        color: #aaa;
+    }
+
+    .entity-stat span { color: #fff; font-weight: bold; }
+
+    /* Upgrades Grid styling */
+    .upgrades-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        overflow-y: auto;
+        height: 80%;
+        padding-right: 10px;
+    }
+
+    .upgrade-card {
+        background: #15151c;
+        border: 1px solid #333;
+        border-radius: 5px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .upgrade-card.owned {
+        border-color: #2c2;
+        background: rgba(0, 40, 0, 0.2);
+    }
+
+    .upgrade-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+    .upgrade-icon {
+        font-size: 28px;
+        background: #222;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        border: 1px solid #444;
+    }
+
+    .upgrade-title {
+        font-family: 'Cinzel', serif;
+        font-size: 15px;
+        color: #fff;
+    }
+
+    .upgrade-desc {
+        font-size: 13px;
+        color: #aaa;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+
+    .upgrade-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+    }
+
+    .upgrade-cost {
+        font-family: 'Cinzel', serif;
+        color: gold;
+        font-size: 13px;
+    }
+
+    .buy-upgrade-btn {
+        background: #3a0000;
+        color: white;
+        border: 1px solid #c42020;
+        padding: 6px 12px;
+        font-family: 'Cinzel', serif;
+        font-size: 12px;
+        cursor: pointer;
+        border-radius: 3px;
+        transition: 0.2s;
+    }
+
+    .buy-upgrade-btn:hover:not(:disabled) {
+        background: #c42020;
+    }
+
+    .buy-upgrade-btn:disabled {
+        background: #222;
+        border-color: #444;
+        color: #666;
+        cursor: not-allowed;
+    }
+
+    /* Combat UI */
+    #combat-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: #050505;
+        z-index: 50;
+        display: none;
+        flex-direction: column;
+    }
+
+    .swords-clash {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 100px;
+        opacity: 0;
+        z-index: 60;
+        text-shadow: 0 0 20px red;
+        pointer-events: none;
+    }
+
+    @keyframes clashAnim {
+        0% { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+        20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    }
+
+    .health-bars {
+        display: flex;
+        flex-direction: column;
+        padding: 15px 20px;
+        background: rgba(20,0,0,0.5);
+        border-bottom: 2px solid #3a0000;
+        font-family: 'Cinzel', serif;
+        gap: 8px;
+    }
+
+    .health-bars-top {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .health-box { width: 40%; }
+    .health-bar-bg { background: #222; height: 16px; width: 100%; border: 1px solid #555; margin-top: 3px; position: relative; }
+    .health-bar-fill { background: #c42020; height: 100%; width: 100%; transition: width 0.3s; }
+    .armor-bar-fill { background: #3498db; height: 100%; width: 100%; transition: width 0.3s; }
+
+    #combat-arena {
+        flex-grow: 1;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .combat-msg {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        text-align: center;
+        font-family: 'Cinzel', serif;
+        font-size: 24px;
+        color: white;
+        text-shadow: 0 0 10px black;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    .damage-text {
+        position: absolute;
+        font-size: 30px;
+        font-weight: bold;
+        font-family: 'Cinzel', serif;
+        opacity: 0;
+        pointer-events: none;
+        animation: floatUp 1s forwards;
+        text-shadow: 2px 2px 0 #000;
+        z-index: 10;
+    }
+
+    @keyframes floatUp {
+        0% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0; transform: translateY(-50px) scale(1.5); }
+    }
+
+    /* Minigame Circles */
+    .circle-target {
+        position: absolute;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    .circle-shrinking {
+        position: absolute;
+        border: 4px solid #888;
+        border-radius: 50%;
+        box-shadow: 0 0 15px #888;
+        pointer-events: none;
+    }
+
+    /* Reward & Death UI */
+    #reward-screen, #death-screen {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.9);
+        z-index: 90;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .reward-container {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .reward-btn {
+        background: #111;
+        color: gold;
+        border: 1px solid gold;
+        padding: 20px;
+        cursor: pointer;
+        font-family: 'Cinzel', serif;
+        font-size: 18px;
+        border-radius: 5px;
+    }
+
+    .reward-btn:hover { background: #332200; }
+</style>
+</head>
+<body>
+
+<div id="game">
+    <button id="index-btn" onclick="openIndex()">📖 Codex</button>
+    
+    <!-- Codex / Index Modal -->
+    <div id="index-modal" class="modal-overlay">
+        <button class="close-btn" style="position:absolute; top:20px; right:20px; width:auto; margin:0;" onclick="closeIndex()">Close</button>
+        <h2>The Archives</h2>
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('Imperius')">Imperius</div>
+            <div class="tab" onclick="switchTab('Damned')">The Damned</div>
+            <div class="tab" onclick="switchTab('Acquaintances')">Acquaintances</div>
+            <div class="tab" onclick="switchTab('Abilities')">Upgrades &amp; Abilities</div>
+        </div>
+        
+        <!-- Standard Entity Content View -->
+        <div id="codex-main-content" class="index-content">
+            <div class="entity-list" id="entity-list"></div>
+            <div class="entity-details" id="entity-details">
+                <h3 style="text-align: left; margin-top:0;">Select an Entry</h3>
+                <p style="color: #666;">Unknown entities will appear as '???' until discovered.</p>
+            </div>
+        </div>
+
+        <!-- Upgrades Tab View -->
+        <div id="upgrades-tab-content" class="index-content" style="display: none; width: 100%;">
+            <div class="upgrades-grid" id="upgrades-grid"></div>
+        </div>
+    </div>
+
+    <!-- Codex Acquisition Tutorial Popup -->
+    <div id="codex-tutorial-popup" class="tutorial-popup" style="display:none;">
+        <h2 style="margin-top:0; color:gold;">New Item Acquired: The Codex</h2>
+        <p style="text-align: left;">You have received the Codex from the barkeep. This ledger tracks significant factions, acquaintances, and creatures encountered across your travels, detailing their unique properties like <b>Agile</b>, <b>Heavy Armour</b>, <b>Magic Reflection</b>, and more. You can also buy <b>Upgrades and Abilities</b> here.</p>
+        <button class="close-btn" onclick="closeCodexTutorial()">Understood</button>
+    </div>
+
+    <!-- Combat Tutorial Popup -->
+    <div id="combat-tutorial" class="tutorial-popup">
+        <h2 style="margin-top:0;">Combat Basics</h2>
+        <p style="text-align: left;">In combat, you take turns attacking and defending. When a circle appears, press the <b>SPACEBAR</b> to react.</p>
+        <div style="display:flex; justify-content: space-around; margin: 20px 0;">
+            <div style="text-align:center;">
+                <div style="width:40px; height:40px; border:3px solid #888; border-radius:50%; margin:0 auto 10px;"></div>
+                <small>Too Early (Miss)</small>
+            </div>
+            <div style="text-align:center;">
+                <div style="width:40px; height:40px; border:3px solid gold; border-radius:50%; box-shadow: 0 0 10px gold; margin:0 auto 10px;"></div>
+                <small>Perfect (Gold)<br>100% Block / 1.5x Dmg<br>String them together for combos (each +15% Dmg)</small>
+            </div>
+            <div style="text-align:center;">
+                <div style="width:40px; height:40px; border:3px solid #2c2; border-radius:50%; box-shadow: 0 0 10px #2c2; margin:0 auto 10px;"></div>
+                <small>Good (Green)<br>60% Block / Base Dmg</small>
+            </div>
+        </div>
+        <p style="font-size:14px; color:#aaa;"><i>Higher enemy stats make the circle shrink much faster. Mind enemy traits like Armor, Agility, and Magic!</i></p>
+        <button class="close-btn" onclick="startCombat('slum_damned')">I'm Ready</button>
+    </div>
+
+    <!-- Combat Arena Overlay -->
+    <div id="combat-overlay">
+        <div class="swords-clash" id="swords">⚔️</div>
+        <div class="health-bars" id="health-ui" style="display:none;">
+            <div class="health-bars-top">
+                <div class="health-box">
+                    <div>You (HP: <span id="combat-player-hp"></span>)</div>
+                    <div class="health-bar-bg"><div class="health-bar-fill" id="combat-player-bar"></div></div>
+                </div>
+                <div class="health-box" style="text-align: right;">
+                    <div><span id="combat-enemy-name"></span> (HP: <span id="combat-enemy-hp"></span>)</div>
+                    <div class="health-bar-bg"><div class="health-bar-fill" id="combat-enemy-bar"></div></div>
+                </div>
+            </div>
+            <div id="combat-armor-container" style="display:none;">
+                <div style="font-size:12px; color:#3498db; margin-top:2px;">Enemy Armor Bar:</div>
+                <div class="health-bar-bg"><div class="armor-bar-fill" id="combat-armor-bar" style="width:100%;"></div></div>
+            </div>
+        </div>
+        <div id="combat-arena" style="display:none;">
+            <div class="combat-msg" id="combat-msg"></div>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="reward-screen">
+        <h1 style="color:gold;">Victory</h1>
+        <p id="reward-description">Choose your reward:</p>
+        <div class="reward-container" id="reward-choices"></div>
+    </div>
+
+    <!-- Death Screen -->
+    <div id="death-screen">
+        <h1 style="color:red;">You Died</h1>
+        <p>The darkness consumes you...</p>
+        <button class="close-btn" onclick="restartFromBeforeCombat()">Retry Encounter</button>
+    </div>
+
+    <!-- Main Game UI -->
+    <div id="story">The tavern you’re currently sitting at is practically deserted, you notice. There’s no band on the stage, no raucous gaggles of soldiers training to join the Imperius armies. 
+        
+        The bartender notices your confusion and clarifies, “I’d be careful being out here late at night. The Damned have been creeping near the edges.”</div>
+    <div id="choices"><button class="choice-btn">(Curious) What's the Damned?</button><button class="choice-btn">(Concerned) Should I be worried?</button><button class="choice-btn">(Knowing) I'm aware.</button><button class="choice-btn">(Selfless) Is there anything I can do to help?</button></div>
+    <div id="stats">
+        <div><b>HP:</b> 100/100</div>
+        <div><b>Karma:</b> 50</div>
+        <div><b>Strength:</b> 3</div>
+        <div><b>Intelligence:</b> 3</div>
+        <div><b>Dexterity:</b> 3</div>
+        <div><b>Charisma:</b> 3</div>
+        <div><b>Gold:</b> 15</div>
+    </div>
+</div>
+
+<script>
+//////////////////////////
+// PLAYER & SYSTEM
+//////////////////////////
+const player = {
+    playerKar: 50,
+    playerStr: 3,
+    playerInt: 3,
+    playerDex: 3,
+    playerCha: 3,
+    playerHealth: 100,
+    maxHealth: 100,
+    playerGold: 15,
+    upgrades: {}
+};
+
+const tutorialFlags = {
+    hasSeenBaseCombat: false,
+    hasSeenHeavyEnemyTutorial: false,
+    hasSeenAgileEnemyTutorial: false,
+    hasSeenMagicEnemyTutorial: false,
+    hasSeenHeraldTutorial: false,
+    hasSeenParasiteTutorial: false
+};
+
+// UPGRADES & ABILITIES SYSTEM
+const upgradeData = {
+    aoe_slash: { id: "aoe_slash", name: "Multi-Strike Arc", icon: "⚔️", desc: "Able to attack all enemies at once during multi-foe combat scenarios.", cost: 35, type: "ability" },
+    random_dmg: { id: "random_dmg", name: "Unstable Fury", icon: "🎲", desc: "Damage dealt is randomized between 75% and 150% of your base calculated damage.", cost: 25, type: "ability" },
+    vitality_boost: { id: "vitality_boost", name: "Titan's Heart", icon: "❤️", desc: "Permanently increase Maximum Health by 100 points.", cost: 40, type: "passive", effect: () => { player.maxHealth += 100; player.playerHealth += 100; } },
+    brute_strength: { id: "brute_strength", name: "Herculian Brawn", icon: "🦾", desc: "Each point of Strength attribute is now worth 4 attack damage instead of 2.", cost: 50, type: "passive" },
+    venom_edge: { id: "venom_edge", name: "Venom-Tipped Blade", icon: "🧪", desc: "Each successful attack applies 1 poison stack. Poison builds up: if target has X stacks, deal X extra damage.", cost: 45, type: "ability" },
+    vampiric_drain: { id: "vampiric_drain", name: "Sanguine Leach", icon: "🧛", desc: "Vampirism: For each successful attack landed, heal back 2% of your maximum HP.", cost: 60, type: "ability" },
+    shadow_step: { id: "shadow_step", name: "Shadow Step", icon: "👣", desc: "Increases combat reaction window grace limits by sliding seamlessly through shadows.", cost: 30, type: "passive" },
+    iron_skin: { id: "iron_skin", name: "Ironhide Plating", icon: "🛡️", desc: "Hardened skin reduces all incoming direct block failure damage by a flat 20%.", cost: 35, type: "passive" },
+    berserk_rage: { id: "berserk_rage", name: "Bloodlust Awakening", icon: "🔥", desc: "When your health drops below 30%, your attack power is temporarily doubled.", cost: 50, type: "passive" },
+    toxic_aura: { id: "toxic_aura", name: "Miasmic Aura", icon: "☣️", desc: "Start every combat encounter by automatically applying 3 poison stacks to all foes.", cost: 55, type: "passive" }
+};
+
+// INDEX SYSTEM WITH ENEMY PROPERTIES & SCALED STATS
+const indexData = {
+    Imperius: [
+        { id: "imp_queen", name: "Queen Valoria", desc: "The sovereign ruler of Imperium, safely sequestered within the high walls of the capital.", health: 1200, strength: 45, trait: "Magic / Reflect", unlocked: false },
+        { id: "imp_knight", name: "Imperius Knight", desc: "The heavily armored enforcers of the Imperius Army. Armed with heavy plate and discipline.", health: 500, strength: 22, armor: 150, trait: "Heavy Armour", unlocked: false },
+        { id: "imp_sentinel", name: "Imperius Sentinel", desc: "Elite heavy guards stationed at vital mountain passes with tower shields.", health: 350, strength: 16, armor: 100, trait: "Heavy Armour", unlocked: false },
+        { id: "imp_inquisitor", name: "Order Inquisitor", desc: "Religious zealots tasked with rooting out early-stage corruption.", health: 220, strength: 15, trait: "Herald / Calls Reinforcements", unlocked: false },
+        { id: "imp_mage", name: "Court Pyromancer", desc: "Spellcasters bound to the Imperius crown wielding harnessed magical flames.", health: 250, strength: 20, trait: "Magic / Reflect / Poison", unlocked: false },
+        { id: "imp_captain", name: "Garrison Captain", desc: "Veteran military leaders who oversee border outposts.", health: 450, strength: 19, armor: 120, trait: "Heavy Armour", unlocked: false },
+        { id: "imp_scout", name: "Frontier Scout", desc: "Agile trackers operating far ahead of main patrols utilizing speed and longbows.", health: 140, strength: 12, trait: "Agile", unlocked: false },
+        { id: "imp_templar", name: "Sun Templar", desc: "Holy warriors whose armor is blessed to resist dark influences.", health: 300, strength: 17, armor: 80, trait: "Heavy Armour", unlocked: false },
+        { id: "imp_jailer", name: "Citadel Jailer", desc: "Grim wardens responsible for containing suspects in deep dungeons.", health: 260, strength: 15, trait: "Standard", unlocked: false },
+        { id: "imp_recruit", name: "Imperius Recruit", desc: "Green soldiers fresh from the academy.", health: 80, strength: 8, trait: "Standard", unlocked: false }
+    ],
+    Damned: [
+        { id: "damned_korus", name: "Overlord Korus", desc: "The very first of the Damned, created by the Dark God Tazak.", health: 1500, strength: 50, trait: "Magic / Heavy Armour", unlocked: false },
+        { id: "damned_slum", name: "Slum Damned", desc: "A commoner who has succumbed to the affliction, feral and aggressive.", health: 50, strength: 7, trait: "Standard", unlocked: false },
+        { id: "damned_brute", name: "Corrupted Brute", desc: "A massive laborer whose body mutated under the curse into heavy armor.", health: 320, strength: 18, armor: 90, trait: "Heavy Armour", unlocked: false },
+        { id: "damned_stalker", name: "Shadow Stalker", desc: "An agile, feral creature that hunts in absolute darkness with twisted limbs.", health: 130, strength: 14, trait: "Agile", unlocked: false },
+        { id: "damned_cultist", name: "Heralds of Tazak", desc: "Fanatics who willingly embraced the dark affliction, chanting blasphemous prayers.", health: 280, strength: 16, trait: "Herald / Calls Reinforcements", unlocked: false },
+        { id: "damned_knight", name: "Fallen Knight", desc: "Once a proud defender, now fused with living necrotic tissue and dark iron.", health: 550, strength: 25, armor: 180, trait: "Heavy Armour", unlocked: false },
+        { id: "damned_guard", name: "Infernal Vanguard", desc: "Monstrous Damned conditioned from birth. Defend Korus' fortress with ruthless efiiciency.", health: 500, strength: 20, trait: "Heavy Armour", unlocked: false },
+        { id: "damned_goliath", name: "Abyssal Goliath", desc: "A towering monstrosity formed from multiple fused bodies.", health: 850, strength: 32, armor: 200, trait: "Heavy Armour", unlocked: false },
+        { id: "damned_witch", name: "Corrupted Shaman", desc: "An outcast spellcaster utilizing necrotic magic and toxic poisons.", health: 210, strength: 17, trait: "Magic / Poison", unlocked: false },
+        { id: "damned_parasite", name: "Flesh Crawler", desc: "A vile swarm organism born from deep pools of corruption that splits upon defeat.", health: 90, strength: 11, trait: "Parasite / Splits", unlocked: false }
+    ],
+    Acquaintances: [
+        { id: "npc_hyacinth", name: "Crown Princess Hyacinth", desc: "The eldest daughter of Queen Valoria. Poised, elegant, and deeply burdened.", health: "???", strength: "???", trait: "Royal", unlocked: false },
+        { id: "npc_aurae", name: "Princess Aurae", desc: "The younger royal daughter known for her rebellious streak.", health: "???", strength: "???", trait: "Royal", unlocked: false },
+        { id: "npc_parish", name: "Parish the Informant", desc: "A shady local broker who trades secrets for coin.", health: "???", strength: "???", trait: "Informant", unlocked: false },
+        { id: "npc_barkeep", name: "Tavern Barkeep", desc: "A weary, practical local businessman running the roadside tavern.", health: "???", strength: "???", trait: "Merchant", unlocked: false }
+    ]
+};
+
+let currentTab = 'Imperius';
+
+function unlockIndex(category, id) {
+    if (indexData[category]) {
+        const item = indexData[category].find(e => e.id === id);
+        if (item) item.unlocked = true;
+    }
+    
+    const btn = document.getElementById("index-btn");
+    btn.style.display = "block";
+    btn.classList.add("pulse");
+}
+
+function openIndex() {
+    document.getElementById("index-modal").style.display = "flex";
+    document.getElementById("index-btn").classList.remove("pulse");
+    switchTab(currentTab);
+}
+
+function closeIndex() {
+    document.getElementById("index-modal").style.display = "none";
+}
+
+function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab').forEach(t => {
+        t.classList.remove('active');
+        if(t.innerText.includes(tab) || (tab === 'Acquaintances' && t.innerText.includes('Acquaintances')) || (tab === 'Abilities' && t.innerText.includes('Upgrades'))) {
+            t.classList.add('active');
+        }
+    });
+
+    const mainContent = document.getElementById("codex-main-content");
+    const upgradesContent = document.getElementById("upgrades-tab-content");
+
+    if (tab === 'Abilities') {
+        mainContent.style.display = "none";
+        upgradesContent.style.display = "flex";
+        renderUpgradesGrid();
+    } else {
+        mainContent.style.display = "flex";
+        upgradesContent.style.display = "none";
+        document.getElementById('entity-details').innerHTML = `<h3 style="text-align: left; margin-top:0;">Select an Entry</h3><p style="color: #666;">Unknown entities will appear as '???' until discovered.</p>`;
+        renderIndexList();
+    }
+}
+
+function renderIndexList() {
+    const list = document.getElementById("entity-list");
+    list.innerHTML = "";
+    
+    if (!indexData[currentTab]) return;
+
+    indexData[currentTab].forEach(entity => {
+        const div = document.createElement("div");
+        div.className = "entity-item" + (entity.unlocked ? "" : " locked");
+        div.innerText = entity.unlocked ? entity.name : "???";
+        div.onclick = () => showEntityDetails(entity);
+        list.appendChild(div);
+    });
+}
+
+function showEntityDetails(entity) {
+    const details = document.getElementById("entity-details");
+    if (!entity.unlocked) {
+        details.innerHTML = `
+            <h3 style="text-align: left; margin-top:0; color:#666;">???</h3>
+            <p style="color: #444;">This profile has not been unlocked yet. Continue your journey to discover more.</p>
+        `;
+        return;
+    }
+
+    details.innerHTML = `
+        <h3 style="text-align: left; margin-top:0;">${entity.name}</h3>
+        <p><i>${entity.desc}</i></p>
+        <div class="entity-stat">Health: <span>${entity.health}</span></div>
+        <div class="entity-stat">Strength: <span>${entity.strength}</span></div>
+        ${entity.armor ? `<div class="entity-stat">Armor: <span>${entity.armor}</span></div>` : ''}
+        <div class="entity-stat">Combat Traits: <span>${entity.trait || 'Standard'}</span></div>
+    `;
+}
+
+function getActualCost(baseCost) {
+    let cha = Math.min(10, player.playerCha);
+    let discount = cha * 0.04; // 4% per charisma point up to max 10
+    return Math.max(5, Math.floor(baseCost * (1 - discount)));
+}
+
+function renderUpgradesGrid() {
+    const grid = document.getElementById("upgrades-grid");
+    grid.innerHTML = "";
+
+    for (let key in upgradeData) {
+        const up = upgradeData[key];
+        const isOwned = player.upgrades[up.id];
+        const currentCost = getActualCost(up.cost);
+
+        const card = document.createElement("div");
+        card.className = "upgrade-card" + (isOwned ? " owned" : "");
+        card.innerHTML = `
+            <div>
+                <div class="upgrade-header">
+                    <div class="upgrade-icon">${up.icon}</div>
+                    <div class="upgrade-title">${up.name}</div>
+                </div>
+                <div class="upgrade-desc">${up.desc}</div>
+            </div>
+            <div class="upgrade-footer">
+                <span class="upgrade-cost">${isOwned ? "Acquired" : "Cost: " + currentCost + " Gold"}</span>
+                <button class="buy-upgrade-btn" ${isOwned || player.playerGold < currentCost ? "disabled" : ""} onclick="buyUpgrade('${up.id}')">
+                    ${isOwned ? "Owned" : "Purchase"}
+                </button>
+            </div>
+        `;
+        grid.appendChild(card);
+    }
+}
+
+function buyUpgrade(id) {
+    const up = upgradeData[id];
+    const currentCost = getActualCost(up.cost);
+    if (up && player.playerGold >= currentCost && !player.upgrades[id]) {
+        player.playerGold -= currentCost;
+        player.upgrades[id] = true;
+        if (up.effect) {
+            up.effect();
+        }
+        updateStats();
+        renderUpgradesGrid();
+    }
+}
+
+function closeCodexTutorial() {
+    document.getElementById("codex-tutorial-popup").style.display = "none";
+}
+
+//////////////////////////
+// COMBAT ENGINE
+//////////////////////////
+let inCombat = false;
+let lastEncounterNode = "into_woods";
+let combatState = {
+    enemy: null, enemyHP: 0, enemyArmor: 0, maxEnemyArmor: 0, playerHP: 0,
+    turn: 'player', actionsLeft: 0, 
+    currentCircle: null,
+    targetRadius: 40, startRadius: 150, currentRadius: 150,
+    lastTime: 0, shrinkSpeed: 100,
+    circleActive: false,
+    nextNode: "",
+    poisonStacks: 0,
+    reinforcementsCalled: 0,
+    comboCount: 0,
+    isEmergencyParry: false
+};
+
+const enemies = {
+    slum_damned: { name: "Slum Damned", maxHP: 50, str: 7, armor: 0, trait: "Standard" },
+    corrupted_brute: { name: "Corrupted Brute", maxHP: 320, str: 18, armor: 90, trait: "Heavy Armour" },
+    shadow_stalker: { name: "Shadow Stalker", maxHP: 130, str: 14, armor: 0, trait: "Agile" },
+    cultist_herald: { name: "Heralds of Tazak", maxHP: 280, str: 16, armor: 0, trait: "Herald / Calls Reinforcements" },
+    court_mage: { name: "Court Pyromancer", maxHP: 250, str: 20, armor: 0, trait: "Magic / Reflect / Poison" },
+    flesh_crawler: { name: "Flesh Crawler", maxHP: 90, str: 11, armor: 0, trait: "Parasite / Splits", splitCount: 0 },
+    imp_sentinel: { name: "Imperius Sentinel", maxHP: 220, str: 15, armor: 80, trait: "Heavy Armour" },
+    imp_scout: { name: "Frontier Scout", maxHP: 140, str: 12, armor: 0, trait: "Agile" },
+    imp_inquisitor: { name: "Order Inquisitor", maxHP: 220, str: 15, armor: 0, trait: "Herald / Calls Reinforcements" },
+    imp_captain: { name: "Garrison Captain", maxHP: 380, str: 19, armor: 110, trait: "Heavy Armour" },
+    imp_templar: { name: "Sun Templar", maxHP: 300, str: 17, armor: 80, trait: "Heavy Armour" },
+    infernal_guard: { name: "Infernal Vanguard", maxHP: 500, str: 20, armor: 200, trait: "Heavy Armour" },
+    korus_boss: { name: "Overlord Korus", maxHP: 1500, str: 45, armor: 150, trait: "Boss_Korus / Heavy Armour" },
+    aurae_boss: { name: "Aurae, The Fallen", maxHP: 2500, str: 65, armor: 0, trait: "Boss_Aurae / Agile / Magic" }
+};
+
+function triggerCombatTutorial(enemyKey, nextNode) {
+lastEncounterNode = currentNode;
+    combatState.nextNode = nextNode;
+    let btn = document.querySelector("#combat-tutorial .close-btn");
+    // Remove the hardcoded HTML onclick and apply the dynamic one
+    btn.removeAttribute("onclick"); 
+    btn.onclick = () => { startCombat(enemyKey); };
+    document.getElementById("combat-tutorial").style.display = "block";
+}
+
+function startCombat(enemyKey) {
+lastEncounterNode = currentNode; 
+
+    document.getElementById("combat-tutorial").style.display = "none";
+    document.getElementById("combat-overlay").style.display = "flex";
+function checkAndTriggerTutorials(enemy) {
+    let title = "";
+    let description = "";
+    let trigger = false;
+
+    if (!tutorialFlags.hasSeenBaseCombat) {
+        tutorialFlags.hasSeenBaseCombat = true;
+        title = "Combat Basics Tutorial";
+        description = "Welcome to combat. Press SPACEBAR when the outer ring shrinks into alignment with the inner target circle. Gold timing mitigates damage fully, while green blocks a standard portion.";
+        trigger = true;
+    } else if (enemy.trait.includes("Heavy Armour") && !tutorialFlags.hasSeenHeavyEnemyTutorial) {
+        tutorialFlags.hasSeenHeavyEnemyTutorial = true;
+        title = "Tutorial: Heavy Armoured Foes";
+        description = "Heavy enemies possess an extra blue Armor Bar that must be broken first. Direct attacks do 30% less baseline damage, and persistent damage like poison cannot affect them while their armor holds. Green blocking shields 40% damage, and gold shields 90%.";
+        trigger = true;
+    } else if (enemy.trait.includes("Agile") && !tutorialFlags.hasSeenAgileEnemyTutorial) {
+        tutorialFlags.hasSeenAgileEnemyTutorial = true;
+        title = "Tutorial: Agile Adversaries";
+        description = "Agile enemies dodge normal strikes 70% of the time, causing you to inflict half damage. Invest points into your Intelligence attribute to counter this precision; each point counters their evasion rates by 7%.";
+        trigger = true;
+    } else if (enemy.trait.includes("Magic") && !tutorialFlags.hasSeenMagicEnemyTutorial) {
+        tutorialFlags.hasSeenMagicEnemyTutorial = true;
+        title = "Tutorial: Sorcery & Reflection";
+        description = "Magic users can deploy visual reflection shields. If they cast this power, your ring window becomes a rapid, blue Emergency Parry circle. Fail it, and your weapon's force strikes back at you.";
+        trigger = true;
+    }
+
+    if (trigger) {
+        // Render a basic utility overlay dynamically over the arena view
+        let tutOverlay = document.createElement("div");
+        tutOverlay.className = "tutorial-popup";
+        tutOverlay.style.display = "block";
+        tutOverlay.innerHTML = `<h3 style='color:gold;'>${title}</h3><p style='text-align:left;'>${description}</p><button class='close-btn' id='close-tut-btn'>Proceed</button>`;
+        document.getElementById("combat-arena").appendChild(tutOverlay);
+        
+        document.getElementById("close-tut-btn").onclick = () => {
+            tutOverlay.remove();
+            setTimeout(spawnNextCircle, 1000);
+        };
+    } else {
+        setTimeout(() => {
+    checkAndTriggerTutorials(combatState.enemy);
+}, 1500);
+    }
+}
+
+    document.getElementById("combat-tutorial").style.display = "none";
+    document.getElementById("combat-overlay").style.display = "flex";
+    
+    let swords = document.getElementById("swords");
+    swords.style.animation = "clashAnim 2s forwards";
+    
+    let template = enemies[enemyKey] || enemies.slum_damned;
+    let enemy = JSON.parse(JSON.stringify(template)); // deep copy for splits/state tracking
+
+    combatState.enemy = enemy;
+    combatState.enemyHP = enemy.maxHP;
+    combatState.maxEnemyArmor = enemy.armor || 0;
+    combatState.enemyArmor = enemy.armor || 0;
+    combatState.playerHP = player.playerHealth;
+    combatState.turn = 'player';
+    combatState.poisonStacks = 0;
+    combatState.reinforcementsCalled = 0;
+    combatState.comboCount = 0;
+    inCombat = true;
+
+    if (player.upgrades['toxic_aura']) {
+        combatState.poisonStacks += 3;
+    }
+
+    setTimeout(() => {
+        document.getElementById("health-ui").style.display = "flex";
+        document.getElementById("combat-arena").style.display = "flex";
+        let armorContainer = document.getElementById("combat-armor-container");
+        if(combatState.maxEnemyArmor > 0) {
+            armorContainer.style.display = "block";
+        } else {
+            armorContainer.style.display = "none";
+        }
+
+        updateCombatUI();
+        startTurn();
+    }, 2000);
+}
+
+function updateCombatUI() {
+    document.getElementById("combat-player-hp").innerText = combatState.playerHP;
+    document.getElementById("combat-player-bar").style.width = Math.max(0, (combatState.playerHP / player.maxHealth * 100)) + "%";
+    
+    let displayEnemyName = combatState.enemy.name + (combatState.poisonStacks > 0 ? ` (Poison: ${combatState.poisonStacks})` : "");
+    document.getElementById("combat-enemy-name").innerText = displayEnemyName;
+    document.getElementById("combat-enemy-hp").innerText = combatState.enemyHP;
+    document.getElementById("combat-enemy-bar").style.width = Math.max(0, (combatState.enemyHP / combatState.enemy.maxHP * 100)) + "%";
+
+    if(combatState.maxEnemyArmor > 0) {
+        document.getElementById("combat-armor-bar").style.width = Math.max(0, (combatState.enemyArmor / combatState.maxEnemyArmor * 100)) + "%";
+    }
+}
+
+function startTurn() {
+    if(combatState.playerHP <= 0) { endCombat(false); return; }
+    if(combatState.enemyHP <= 0) { endCombat(true); return; }
+
+    combatState.actionsLeft = 3;
+    let msg = document.getElementById("combat-msg");
+
+    if (combatState.turn === 'player') {
+        msg.innerText = "Your Turn to Attack!";
+        msg.style.color = "gold";
+
+        // Herald / Religious enemy ability check (calls reinforcements up to 3 times, not all in one turn)
+        if (combatState.enemy.trait.includes("Herald") && combatState.reinforcementsCalled < 3 && Math.random() < 0.4) {
+            combatState.reinforcementsCalled++;
+            combatState.enemyHP += 40; // reinforcements bolster them
+            msg.innerText = "Herald chants a prayer, summoning reinforcement aid!";
+        }
+    } else {
+        msg.innerText = "Enemy Attacking! Defend!";
+        msg.style.color = "#c42020";
+
+        // Magic / Reflect chance check
+        if (combatState.enemy.trait.includes("Magic") && Math.random() < 0.35) {
+            combatState.isEmergencyParry = true;
+            msg.innerText = "Enemy channels Magic Reflection! Emergency Parry Required!";
+        } else {
+            combatState.isEmergencyParry = false;
+        }
+    }
+
+    setTimeout(spawnNextCircle, 1500);
+}
+
+function spawnNextCircle() {
+    if(combatState.actionsLeft <= 0) {
+        combatState.turn = combatState.turn === 'player' ? 'enemy' : 'player';
+        startTurn();
+        return;
+    }
+
+    let arena = document.getElementById("combat-arena");
+    
+    let speed = 70; 
+    if (combatState.turn === 'player') {
+        speed = 60 + (combatState.enemy.maxHP * 0.2);
+    } else {
+        speed = 80 + (combatState.enemy.str * 5) - (player.playerDex * 5);
+        if(speed < 40) speed = 40;
+        if(combatState.isEmergencyParry) {
+            speed *= 1.25; // slightly faster than normal gold circle
+        }
+    }
+    combatState.shrinkSpeed = speed;
+    combatState.currentRadius = combatState.startRadius;
+    
+    let cx = arena.clientWidth / 2 + (Math.random() * 100 - 50);
+    let cy = arena.clientHeight / 2 + (Math.random() * 100 - 50);
+
+    let target = document.createElement("div");
+    target.className = "circle-target";
+    target.style.width = combatState.targetRadius * 2 + "px";
+    target.style.height = combatState.targetRadius * 2 + "px";
+    target.style.left = (cx - combatState.targetRadius) + "px";
+    target.style.top = (cy - combatState.targetRadius) + "px";
+    
+    let shrinker = document.createElement("div");
+    shrinker.className = "circle-shrinking";
+    shrinker.style.width = combatState.currentRadius * 2 + "px";
+    shrinker.style.height = combatState.currentRadius * 2 + "px";
+    shrinker.style.left = (cx - combatState.currentRadius) + "px";
+    shrinker.style.top = (cy - combatState.currentRadius) + "px";
+
+    arena.appendChild(target);
+    arena.appendChild(shrinker);
+
+    combatState.currentCircle = { target, shrinker, cx, cy };
+    combatState.circleActive = true;
+    combatState.lastTime = performance.now();
+    
+    requestAnimationFrame(animateCircle);
+}
+
+function animateCircle(time) {
+    if(!combatState.circleActive) return;
+    
+    let dt = (time - combatState.lastTime) / 1000;
+    combatState.lastTime = time;
+    
+    combatState.currentRadius -= combatState.shrinkSpeed * dt;
+    
+    let shrinker = combatState.currentCircle.shrinker;
+    let r = combatState.currentRadius;
+    let R = combatState.targetRadius;
+
+    let graceBonus = player.upgrades['shadow_step'] ? 5 : 0;
+    let perfectColor = combatState.isEmergencyParry ? "#3498db" : "gold";
+
+    if (r > R + 5 + graceBonus) {
+        shrinker.style.borderColor = "#888";
+        shrinker.style.boxShadow = "0 0 15px #888";
+    } else if (r <= R + 5 + graceBonus && r >= R - 5 - graceBonus) {
+        shrinker.style.borderColor = perfectColor;
+        shrinker.style.boxShadow = `0 0 15px ${perfectColor}`;
+    } else if (r < R - 5 - graceBonus && r > 10) {
+        shrinker.style.borderColor = "#2c2";
+        shrinker.style.boxShadow = "0 0 15px #2c2";
+    }
+
+    if(combatState.currentRadius <= 5) {
+        resolveAction("miss");
+        return;
+    }
+
+    shrinker.style.width = r * 2 + "px";
+    shrinker.style.height = r * 2 + "px";
+    shrinker.style.left = (combatState.currentCircle.cx - r) + "px";
+    shrinker.style.top = (combatState.currentCircle.cy - r) + "px";
+
+    requestAnimationFrame(animateCircle);
+}
+
+document.addEventListener("keydown", (e) => {
+    if(e.code === "Space" && inCombat && combatState.circleActive) {
+        e.preventDefault();
+        evaluateHit();
+    }
+});
+
+function evaluateHit() {
+    let r = combatState.currentRadius;
+    let R = combatState.targetRadius;
+    let graceBonus = 8;
+    let result = "miss";
+
+    if (r > R + graceBonus) {
+        result = "miss";
+    } else if (Math.abs(r - R) <= graceBonus) {
+        result = combatState.isEmergencyParry ? "emergency" : "perfect";
+    } else if (r < R - graceBonus && r > 10) {
+        result = "good";
+    }
+    
+    resolveAction(result);
+}
+
+function resolveAction(result) {
+    combatState.circleActive = false;
+    let arena = document.getElementById("combat-arena");
+    if(combatState.currentCircle) {
+        if(combatState.currentCircle.target) combatState.currentCircle.target.remove();
+        if(combatState.currentCircle.shrinker) combatState.currentCircle.shrinker.remove();
+    }
+
+    let dmg = 0;
+    let text = "";
+    let color = "";
+
+   if (combatState.turn === 'player') {
+        let strMultiplier = player.upgrades['brute_strength'] ? 4 : 2;
+        let baseDmg = 4 + (player.playerStr * strMultiplier);
+
+        if (player.upgrades['berserk_rage'] && (combatState.playerHP / player.maxHealth) < 0.3) {
+            baseDmg *= 2;
+        }
+
+        if (result === "perfect") {
+    combatState.comboCount++;
+    let comboBonus = 1 + (combatState.comboCount * 0.15); 
+    dmg = Math.floor(baseDmg * 1.5 * comboBonus);
+
+    text = combatState.comboCount > 1 
+        ? `${combatState.comboCount}x COMBO PERFECT! ${dmg} DMG` 
+        : `Perfect! ${dmg} DMG`;
+    color = "gold";
+} else if (result === "good") {
+    combatState.comboCount = 0; // Drop combo on non-perfect hits
+    dmg = baseDmg;
+    text = `Hit! ${dmg} DMG`; color = "#2c2";
+} else {
+    combatState.comboCount = 0; // Drop combo on miss
+    text = "Combo Lost! Miss!"; color = "#888";
+}
+
+        // --- AGILE MECHANIC ---
+        if (dmg > 0 && combatState.enemy.trait.includes("Agile")) {
+            // Base 70% dodge chance, reduced by 7% per INT point up to 7 INT points
+            let intPoints = Math.min(7, player.playerInt);
+            let dodgeChance = Math.max(0.21, 0.70 - (intPoints * 0.07));
+            
+            if (Math.random() < dodgeChance) {
+                dmg = Math.floor(dmg / 2); // Dodging means half damage
+                text += ` (Dodged! Half Dmg)`;
+            }
+        }
+
+        // You deal half damage against agile enemies inherently
+        if (dmg > 0 && combatState.enemy.trait.includes("Agile")) {
+            dmg = Math.floor(dmg / 2);
+        }
+
+        // --- HEAVY ARMOUR MECHANIC ---
+        if (dmg > 0 && combatState.enemyArmor > 0) {
+            let armorDmg = Math.min(combatState.enemyArmor, dmg);
+            combatState.enemyArmor -= armorDmg;
+            dmg -= armorDmg; // Damage absorbed directly by armor bar first
+            text += ` (Armor Absorbed)`;
+        } else if (dmg > 0 && combatState.maxEnemyArmor > 0) {
+            dmg = Math.floor(dmg * 0.70); // Deal 30% less damage to them once broken/innately
+            text += ` (-30% Armor Hardness)`;
+        }
+
+        if (dmg > 0 && player.upgrades['venom_edge']) {
+            combatState.poisonStacks += 1;
+        }
+
+        if (combatState.poisonStacks > 0 && dmg > 0) {
+            let poisonExtra = combatState.poisonStacks;
+            // Armour cannot be succumbed to by persistent damage (like poison)
+            if (combatState.enemyArmor <= 0) {
+                dmg += poisonExtra;
+                text += ` +${poisonExtra} Poison`;
+            } else {
+                text += ` (Poison Blocked by Armor)`;
+            }
+        }
+
+        if (dmg > 0 && player.upgrades['vampiric_drain']) {
+            let healAmt = Math.floor(player.maxHealth * 0.02);
+            combatState.playerHP = Math.min(player.maxHealth, combatState.playerHP + healAmt);
+        }
+
+        combatState.enemyHP = Math.max(0, combatState.enemyHP - dmg);
+
+        // --- MAGIC ENEMY DAMAGE REFLECTION ---
+        if (combatState.enemy.trait.includes("Magic") && Math.random() < 0.25) {
+            let reflected = Math.floor(dmg * 0.5);
+            combatState.playerHP = Math.max(0, combatState.playerHP - reflected);
+            text += ` [Reflected ${reflected} DMG!]`;
+            color = "purple";
+        }
+
+    } else {
+        let incoming = combatState.enemy.str;
+        let isHeavy = combatState.maxEnemyArmor > 0;
+        
+        if(result === "perfect") {
+            // Gold only blocks 90% against heavy armor enemies; standard blocks 100%
+            dmg = isHeavy ? Math.floor(incoming * 0.10) : 0; 
+            text = isHeavy ? `Heavy Blocked! (-${dmg} HP)` : "Perfect Parry!"; color = isHeavy ? "#2c2" : "gold";
+        } else if (result === "good") {
+            // Green only blocks 50% against heavy enemies; standard blocks 60%
+            dmg = isHeavy ? Math.floor(incoming * 0.50) : incoming - Math.floor(incoming * 0.60); 
+            text = `Blocked! (-${dmg} HP)`; color = "#2c2";
+        } else if (result === "emergency") {
+            // Emergency parry counters magic reflection power flawlessly
+            dmg = 0;
+            text = "Emergency Parry Succeeded!"; color = "#3498db";
+        } else {
+            dmg = incoming;
+            if (player.upgrades['iron_skin']) {
+                dmg = Math.max(0, dmg - Math.floor(incoming * 0.20));
+            }
+            text = `Hit! (-${dmg} HP)`; color = "red";
+        }
+
+        // --- MAGIC POISON APPLICATION ---
+        if (combatState.enemy.trait.includes("Poison")) {
+            // Apply unblockable poison damage directly to player
+            combatState.playerHP = Math.max(0, combatState.playerHP - 3);
+            text += ` (+3 Unblockable Decay)`;
+        }
+
+        combatState.playerHP = Math.max(0, combatState.playerHP - dmg);
+    }
+
+    showFloatingText(text, color, combatState.currentCircle.cx, combatState.currentCircle.cy);
+    updateCombatUI();
+    combatState.actionsLeft--;
+
+    if (combatState.enemyHP > 0 && combatState.playerHP > 0) {
+        setTimeout(spawnNextCircle, 800);
+    } else {
+        // --- PARASITE SPLIT MECHANIC ---
+        if (combatState.enemyHP <= 0 && combatState.enemy.trait.includes("Parasite") && (!combatState.enemy.splitCount || combatState.enemy.splitCount < 2)) {
+            let nextSplitCount = (combatState.enemy.splitCount || 0) + 1;
+            let newMaxHP = Math.floor(combatState.enemy.maxHP / 2);
+            let newStr = Math.floor(combatState.enemy.str / 2);
+            
+            combatState.enemyHP = newMaxHP;
+            combatState.enemy.maxHP = newMaxHP;
+            combatState.enemy.str = newStr;
+            combatState.enemy.splitCount = nextSplitCount;
+            combatState.enemy.name = `Spawn of Crawler (${nextSplitCount})`;
+
+            showFloatingText("Parasite Split Apart!", "magenta", window.innerWidth/2, window.innerHeight/2);
+            setTimeout(() => { updateCombatUI(); startTurn(); }, 1200);
+            return;
+        }
+
+if (combatState.enemyHP <= 0 && combatState.enemy.trait.includes("Boss_Korus") && (!combatState.enemy.stage || combatState.enemy.stage < 3)) {
+            combatState.enemy.stage = (combatState.enemy.stage || 1) + 1;
+            
+            if (combatState.enemy.stage === 2) {
+                combatState.enemy.maxHP = 2000;
+                combatState.enemy.str = 55;
+                combatState.enemy.trait = "Magic / Reflect / Heavy Armour / Boss_Korus";
+                combatState.maxEnemyArmor = 300;
+                combatState.enemyArmor = 300;
+                combatState.enemy.name = "Korus, True Damned";
+                showFloatingText("Phase 2: Dark Magic Unleashed!", "purple", window.innerWidth/2, window.innerHeight/2);
+            } else if (combatState.enemy.stage === 3) {
+                combatState.enemy.maxHP = 2500;
+                combatState.enemy.str = 70;
+                combatState.enemy.trait = "Agile / Herald / Boss_Korus"; // Spawns minions via Herald trait
+                combatState.maxEnemyArmor = 0;
+                combatState.enemyArmor = 0;
+                combatState.enemy.name = "Korus, Aspect of Tazak";
+                showFloatingText("Final Phase: Desperation!", "red", window.innerWidth/2, window.innerHeight/2);
+            }
+            
+            combatState.enemyHP = combatState.enemy.maxHP;
+            setTimeout(() => { updateCombatUI(); startTurn(); }, 2000);
+            return;
+        }
+
+        // --- AURAE BOSS MECHANIC ---
+        if (combatState.enemyHP <= 0 && combatState.enemy.trait.includes("Boss_Aurae") && !combatState.enemy.revived) {
+            combatState.enemy.revived = true;
+            combatState.enemy.maxHP = 3500;
+            combatState.enemyHP = 3500;
+            combatState.enemy.str = 85;
+            combatState.enemy.trait = "Agile / Magic / Boss_Aurae";
+            combatState.enemy.name = "Aurae, Consumed by Chaos";
+            
+            // Devastating chaotic blast leaves player at 1 HP
+            combatState.playerHP = 1; 
+            showFloatingText("CHAOS ERUPTION! (Health Crushed)", "darkred", window.innerWidth/2, window.innerHeight/2);
+            
+            setTimeout(() => { updateCombatUI(); startTurn(); }, 3000);
+            return;
+        }
+
+        // --- HERALD ENEMY DEFEAT LINK ---
+        // If you defeat the herald, any spawned basic helpers instantly fall with them.
+        setTimeout(() => startTurn(), 1000);
+    }
+}
+
+function showFloatingText(text, color, x, y) {
+    let el = document.createElement("div");
+    el.className = "damage-text";
+    el.style.left = (x - 40) + "px";
+    el.style.top = (y - 20) + "px";
+    el.style.color = color;
+    el.innerText = text;
+    document.getElementById("combat-arena").appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+}
+
+function endCombat(victory) {
+    inCombat = false;
+    document.getElementById("combat-overlay").style.display = "none";
+    document.getElementById("health-ui").style.display = "none";
+    document.getElementById("combat-arena").style.display = "none";
+    document.getElementById("swords").style.animation = "";
+    
+    player.playerHealth = combatState.playerHP;
+    updateStats();
+
+    if (victory) {
+        triggerRewardSelection(combatState.nextNode);
+    } else {
+        document.getElementById("death-screen").style.display = "flex";
+    }
+}
+
+function triggerRewardSelection(nextNode) {
+    let screen = document.getElementById("reward-screen");
+    let container = document.getElementById("reward-choices");
+    let desc = document.getElementById("reward-description");
+    container.innerHTML = "";
+    screen.style.display = "flex";
+
+    // Randomize reward types: stats, gold, or mandatory ability/upgrade
+    let availableUpgrades = Object.keys(upgradeData).filter(k => !player.upgrades[k]);
+    let rewardPool = [
+        { type: "stat", text: "Strength +2", apply: () => { player.playerStr += 2; } },
+        { type: "stat", text: "Dexterity +2", apply: () => { player.playerDex += 2; } },
+        { type: "stat", text: "Intelligence +2", apply: () => { player.playerInt += 2; } },
+        { type: "gold", text: "Gold +25", apply: () => { player.playerGold += 25; } }
+    ];
+
+    if (availableUpgrades.length > 0 && Math.random() < 0.6) {
+        let randomUpKey = availableUpgrades[Math.floor(Math.random() * availableUpgrades.length)];
+        let upObj = upgradeData[randomUpKey];
+        desc.innerText = "You found a rare Ability/Upgrade! You must take it:";
+        
+        let btn = document.createElement("button");
+        btn.className = "reward-btn";
+        btn.style.borderColor = "#c42020";
+        btn.style.color = "#fff";
+        btn.innerText = `${upObj.icon} ${upObj.name}\n(${upObj.desc})`;
+        btn.onclick = () => {
+            player.upgrades[upObj.id] = true;
+            if (upObj.effect) upObj.effect();
+            screen.style.display = "none";
+            loadNode(nextNode);
+        };
+        container.appendChild(btn);
+        return;
+    }
+
+    desc.innerText = "Choose your reward:";
+    // Pick 2 random rewards from pool
+    let shuffled = rewardPool.sort(() => 0.5 - Math.random()).slice(0, 2);
+    shuffled.forEach(rew => {
+        let btn = document.createElement("button");
+        btn.className = "reward-btn";
+        btn.innerText = rew.text;
+        btn.onclick = () => {
+            rew.apply();
+            screen.style.display = "none";
+            loadNode(nextNode);
+        };
+        container.appendChild(btn);
+    });
+}
+
+function restartFromBeforeCombat() {
+    document.getElementById("death-screen").style.display = "none";
+    player.playerHealth = player.maxHealth;
+    loadNode(lastEncounterNode);
+}
+
+//////////////////////////
+// STORY NODES
+//////////////////////////
+const STORY = {
+    start: {
+        text: `The tavern you’re currently sitting at is practically deserted, you notice. There’s no band on the stage, no raucous gaggles of soldiers training to join the Imperius armies. 
+        
+        The bartender notices your confusion and clarifies, “I’d be careful being out here late at night. The Damned have been creeping near the edges.”`,
+        choices: [
+            { text: "(Curious) What's the Damned?", next: "explain_1" },
+            { text: "(Concerned) Should I be worried?", effects: { playerInt: 1 }, next: "explain_1" },
+            { text: "(Knowing) I'm aware.", next: "index_given" },
+            { text: "(Selfless) Is there anything I can do to help?", effects: { playerKar: 10 }, next: "help_barkeep" }
+        ]
+    },
+
+    help_barkeep: {
+        text: `“Help? With the damned?” he laughs like it’s the funniest thing he’s heard all day. “I appreciate the offer, but you aren’t Imperius.”`,
+        choices: [
+            { text: "Continue", next: "explain_1" }
+        ]
+    },
+
+    explain_1: {
+        text: `He gives you a strange look. “Who doesn’t know what the Damned are?” he accuses, before sighing. “You’re clearly not from around here.”
+        
+        “The Damned are a plague on this world, been around for thousands of years. It’s said the Dark God Tazak himself created the very first of them, their Overlord Korus. His tale is a long one, but not relevant.”`,
+        choices: [
+            { text: "Listen closely.", next: "explain_2" }
+        ]
+    },
+
+    explain_2: {
+        text: `“It spreads if they draw blood, and manifests as a tattoo practically burned into your skin, slowly covering your body. The weak-minded succumb in a matter of days. The strong could last years before the infection takes, or it could not take at all.”
+        
+        “The rank of a Damned also matters. One made of a peasant will not have as strong an influence as one made of a Knight. It takes everything you are, piece by piece, until you’re just another one of Korus’ little loyalists.”`,
+        choices: [
+            { text: "Continue", next: "index_given" }
+        ]
+    },
+
+    index_given: {
+        text: `He reaches under the bar. For a second, you think he’s disappeared before he comes back up with a leatherbound book. “It’s got what I know of them, their armor properties, agility traits, and magical reflections.” He slides it over to you. “Keep it.”
+        
+        (You obtained the Codex!)`,
+        onEnter: () => {
+            unlockIndex("Damned", "damned_korus");
+            unlockIndex("Acquaintances", "npc_barkeep");
+            document.getElementById("codex-tutorial-popup").style.display = "block";
+        },
+        choices: [
+            { text: "Take the book.", next: "hooded_enters" }
+        ]
+    },
+
+    hooded_enters: {
+        text: `As you take the offered book, a figure in a cloak enters the tavern, sitting at a table in the corner. The cloak is hooded and obscures every inch of them. Strange, considering it’s a hot night out. 
+        
+        What are you going to do about the hooded figure?`,
+        choices: [
+            { text: "(Friendly) Approach them.", effects: { playerCha: 1 }, next: "friendly" },
+            { text: "(Uncaring) Ignore them.", next: "uncaring" },
+            { text: "(Suspicious) Check your swords are where you left them.", effects: { playerKar: -5 }, next: "suspicious" }
+        ]
+    },
+
+    friendly: {
+        text: `The stranger gives the barkeep a gesture, tapping the table twice with two knuckles. The universal sign for house ale. They take a slow sip. 
+        
+        You give them a small smile, testing the waters. They don’t look up, but they pause their drinking.`,
+        choices: [
+            { text: "(Determined) Continue to interact.", next: "interact_continue" },
+            { text: "(Deterred) Look away.", next: "deterred" }
+        ]
+    },
+
+    interact_continue: {
+        text: `That’s all the invitation you need. You get up from the main bar despite the barkeep’s purposeful look, and slide into the seat across from them.
+        
+        “What do you want?” they ask. The voice is vaguely female, but coarse. Like an animal playing at being civilised. Something about it sends a shiver down your spine. That voice feels… wrong. So wrong. They repeat the question. “What. Do. You. Want.”`,
+        choices: [
+            { text: "(Nice) Just asking if you're up for a conversation.", next: "nice_convo" },
+            { text: "(Hostility) Who are you?", next: "hostile_convo" }
+        ]
+    },
+
+    nice_convo: {
+        text: `The stranger seems to double-take at your response, but remains guarded. For a moment, they say nothing. Then: “I’d get out of here if you know what’s good for you. Haven’t you heard that Damned have been coming closer to here?” 
+        
+        The words are hostile, with a barely noticeable hint of self-deprecation.`,
+        choices: [
+            { text: "Continue", next: "abrupt_leave" }
+        ]
+    },
+
+    hostile_convo: {
+        text: `The stranger seems to be conflicted when you ask, as if unsure of their own identity. After a second of internal deliberation, they answer “Nobody important.” 
+        
+        It’s a lie, an obvious one, but the hooded figure clearly isn’t interested in elaborating.`,
+        choices: [
+            { text: "Continue", next: "abrupt_leave" }
+        ]
+    },
+
+    abrupt_leave: {
+        text: `The figure abruptly stands before you can keep pressing, tossing a few coins on the counter to pay for the drink before briskly exiting the tavern. 
+        
+        Something tells you that they were more than they seemed.`,
+        choices: [
+            { text: "Watch them go.", next: "barkeep_warns" }
+        ]
+    },
+
+    deterred: {
+        text: `You turn away and focus on your drink, deciding it's best not to push your luck. Shortly after, the figure stands, tosses a few coins on the table, and briskly exits the tavern.`,
+        choices: [
+            { text: "Continue", next: "barkeep_warns" }
+        ]
+    },
+
+    uncaring: {
+        text: `You continue to sip your drink, pointedly ignoring the figure in the corner. Out of the corner of your eye, you see the stranger give the barkeep a gesture, tapping the table twice with two knuckles. The universal sign for house ale. 
+        
+        They drink in silence, before abruptly standing up, tossing coins on the counter, and leaving as quickly as they arrived.`,
+        choices: [
+            { text: "Continue", next: "barkeep_warns" }
+        ]
+    },
+
+    suspicious: {
+        text: `You instinctively feel to check your swords are strapped within reach, careful not to give your back to the figure. If push comes to shove, you’d make well sure you’re ready for a fight. 
+        
+        The figure goes stone still, as if in a trance, sensing your hostility. Without a word, they suddenly rush out of the tavern into the night.`,
+        choices: [
+            { text: "Watch them go.", next: "barkeep_warns" }
+        ]
+    },
+
+    barkeep_warns: {
+        text: `The barkeep is leaning across the bar separating him from the seating area. His expression is less stony, now radiating open disdain for the person that just left his humble business. 
+        
+        “I’d be careful if I were you,” he whispered. “People that come in lookin’ like that, it’s best to stay away.”
+
+         Do you agree?`,
+        choices: [
+            { text: "(Not at all) I believe everyone is innocent until proven guilty.", next: "agree_naive" },
+            { text: "(Somewhat) Any stranger is a little suspicious.", next: "agree_somewhat" },
+            { text: "(Absolutely) I wouldn't trust them.", next: "agree_absolute" }
+        ]
+    },
+
+    agree_naive: {
+        text: `He sighs, thinking you naïve, but doesn’t push the matter. Here, on the edges of the Imperium Kingdom with the Damned getting closer by the day, optimism is hard to come by.`,
+        choices: [
+            { text: "Leave the tavern.", next: "leave_tavern" }
+        ]
+    },
+
+    agree_somewhat: {
+        text: `The barkeep hums in agreement, taking your empty glass from you. “That’s a good way of thinkin’ about it. Not everyone’s up to no good, but you never know whether you’re talking to a good Samaritan...” He wipes the dirty glass down with a cloth. “...or one of the rotten ones.”`,
+        choices: [
+            { text: "Leave the tavern.", next: "leave_tavern" }
+        ]
+    },
+
+    agree_absolute: {
+        text: `The barkeep lets out a sad chuckle. "It's a tragic reality we live in," he murmurs, wiping the counter. "But you're right. I find it sad that I feel the same way these days. Can't afford trust anymore."`,
+        choices: [
+            { text: "Leave the tavern.", next: "leave_tavern" }
+        ]
+    },
+
+    leave_tavern: {
+        text: `The door of the tavern creaks with age as you exit. It’s darker than when you entered, the moon high in the sky. In between dimly lit alleys mottled with rats and groups of the rebellious youth plotting to join the Imperius armies with delusions of glory, you make your way toward the edge of town. 
+        
+        Suddenly, an Imperius Knight on horseback blocks your path. "Hey, you," the armoured soldier commands. "By any chance, have you seen a girl come through here? Slight frame, possibly wearing a cloak that conceals her identity. She may have been... antagonistic."
+
+You think back to the hooded figure. Could they be one and the same?`,
+        onEnter: () => {
+            unlockIndex("Imperius", "imp_knight");
+            unlockIndex("Imperius", "imp_queen");
+            unlockIndex("Acquaintances", "npc_aurae");
+        },
+        choices: [
+            { text: "(Honest) In that bar over there but they left a little while ago.", effects: { playerKar: 5 }, next: "knight_honest" },
+            { text: "(Opportunistic) What will I get in return?", next: "knight_opportunistic" },
+            { text: "(Lie) No, I haven't.", effects: { playerKar: -5 }, next: "knight_lie" }
+        ]
+    },
+
+    knight_honest: {
+        text: `You nod back toward the tavern. "She was in that bar over there, but she left a little while ago." 
+        
+        The knight groans slightly, as if more annoyed than anything. "Thank you for your help," they say, spurring their horse and continuing along the road. You watch them retreat into the woods, where the shadows lie.`,
+        choices: [
+            { text: "Head for home.", next: "into_woods" }
+        ]
+    },
+
+    knight_opportunistic: {
+        text: `You cross your arms. "What will I get in return for this information?" 
+        
+        The knight scowls, completely unamused. "You will get the satisfaction of aiding an Imperius Knight in a very high-profile matter," they snap. Muttering under their breath about 'greedy little pricks'. The horse chuffs in solidarity. They both stalk off into the creeping trees of the Noctus Woods.`,
+        choices: [
+            { text: "Head for home.", next: "into_woods" }
+        ]
+    },
+
+    knight_lie: {
+        text: `Telling them about the figure might implicate you in whatever was going on, and you want no part in that. You shake your head firmly. "No, I haven't seen anyone matching that description." Is it really a lie, or just an untruth?
+        
+        The knight narrows their eyes, looking doubtful as they study your face. Eventually, they clicks their tongue, spur their horse, and continue along the road.`,
+        choices: [
+            { text: "Head for home.", next: "into_woods" }
+        ]
+    },
+
+    into_woods: {
+        text: `With the knight gone, you head through the woods on the way home. The trees are thick, blocking out most of the moonlight and casting jagged shadows across the dirt path that loom over you.
+        
+        Suddenly, you hear a guttural, wet sound up ahead. The brush rustles violently, and a Slum Damned bursts from the trees, its skin corrupted by sprawling, dark tattoos. It snarls, barring its teeth as it crouches, poised to attack!`,
+        onEnter: () => {
+            unlockIndex("Damned", "damned_slum");
+        },
+        choices: [
+            { 
+                text: "Prepare for Combat", 
+                onClick: () => { triggerCombatTutorial("slum_damned", "after_combat"); } 
+            }
+        ]
+    },
+
+    after_combat: {
+        text: `You hear a galloping behind you and the tell-tale clinking of Imperius Armour. The knight from earlier. They pull to a sudden stop at the sight of you standing over the slain form of the Damned. The blood spilling from it is vicious and tinged black. It twitches, as if trying to return back to life.
+
+You shudder. Damned rarely come this close to the border of the Noctus Woods.`,
+
+        choices: [
+            { text: "Stay silent.", next: "knight_curses" }
+        ]
+    },
+
+    knight_curses: {
+        text: `Meanwhile, the knight is cursing up a storm, pacing and muttering. "Of all the stupid things you could do... goddamnit Aurae!"
+        
+        Aurae... Aurae as in Princess Aurae of the Imperium Kingdom? You don't get the opportunity to ask, as the thud of an impact rings out. The knight punches a tree, yelps in unexpected pain, and gets even angrier, practically screaming expletives into the sky about 'Aurae' and her 'compulsive need to run away'. "The Damned are on the hunt because of you!"
+
+        Before the knight can continue their tirade, a figure steps from the shadows of the encroaching woods. It is the hooded patron from the tavern. They pull back their hood, revealing a young woman with a melodic, smooth voice—a stark contrast to the coarse disguise she wore earlier.`,
+        onEnter: () => {
+            unlockIndex("Acquaintances", "npc_hyacinth");
+            unlockIndex("Acquaintances", "npc_parish");
+        },
+        choices: [
+            { text: "(Defensive) Hand on your hilt. Who are you people?", effects: { playerKar: -2 }, next: "aurae_revealed" },
+            { text: "(Observant) Wait and watch the interaction unfold.", effects: { playerInt: 1 }, next: "aurae_revealed" },
+            { text: "(Intervene) Calm down, both of you. There are Damned nearby.", effects: { playerCha: 1 }, next: "aurae_revealed" }
+        ]
+    },
+
+    aurae_revealed: {
+        text: `"I am perfectly capable of handling myself," the young woman says, her tone dripping with royal defiance. Around her neck rests a striking piece of custom jewelry: a dagger pendant meticulously crafted from solid silver, suspended by a heavy platinum gold chain that catches the sparse moonlight. 
+        
+        The knight scoffs, a harsh, metallic sound. "Handling yourself? You led a feral Damned straight to a civilian!" The knight reaches up and unclasps their heavy helm, pulling it free to reveal a face flush with anger. It is Crown Princess Hyacinth, who has famously been away training with the Vanguard armies. 
+        
+        Her armor is an imposing, practical marvel of blacksmithing; there is no delicate filigree or ceremonial excess, just a bastion of heavy, overlapping dull steel plates designed purely for war and intimidation. She glares at her younger sister.`,
+        choices: [
+            { text: "(Bow) Your Highnesses. I didn't realize.", effects: { playerKar: 5 }, next: "royal_argument" },
+            { text: "(Blunt) So I'm caught in the middle of a royal family dispute?", next: "royal_argument" },
+            { text: "(Demand) You owe me an explanation for bringing monsters to my doorstep.", effects: { playerKar: -5, playerCha: -1 }, next: "royal_argument" },
+            { text: "(Intimidate) Keep your voices down before you attract a horde.", reqText: "Strength 5+", condition: () => player.playerStr >= 5, next: "royal_argument" }
+        ]
+    },
+
+    royal_argument: {
+        text: `Hyacinth turns her fierce gaze toward you. "You are caught in Imperius business, citizen. My sister's reckless disregard for her own safety has put us all at risk. The Damned are drawn to the purity of royal bloodline magics. She is walking bait out here."
+        
+        Aurae crosses her arms, the silver dagger pendant glinting. "I was leaving the capital because I refuse to sit in a gilded cage while the apocalypse creeps over our borders. The four horsemen are not just myths; the decay of our world is accelerating."
+        
+        Hyacinth steps forward, her heavy sabatons crunching the dirt. "You are returning to the capital with me. Immediately. And as for you..." She looks you up and down, noting the slain Damned at your feet. "You know who we are now. I cannot leave you wandering the woods with that knowledge."`,
+        choices: [
+            { text: "Are you threatening me or hiring me?", next: "forced_company" },
+            { text: "I'll keep your secret. Just let me go.", effects: { playerCha: 1 }, next: "forced_company" },
+            { text: "I can help you escort her. The roads are dangerous.", effects: { playerKar: 10 }, next: "forced_company" }
+        ]
+    },
+
+    forced_company: {
+        text: `Long story short, you aren't given much of a choice. Hyacinth decrees that for the sake of kingdom security, you will accompany them on their journey back to the capital of Imperium. Aurae gives you an apologetic, albeit slightly amused, look.
+        
+        "Try to keep up," Hyacinth barks, securing her helmet back onto her head. "We march through the Noctus Woods to shave days off our travel. We make camp when the moon reaches its zenith."
+        
+        The three of you set off into the suffocating darkness of the ancient trees. The atmosphere is tense, the shadows stretching like grasping claws.`,
+        choices: [
+            { text: "Walk beside Hyacinth and ask about the Damned.", next: "woods_journey_hyacinth" },
+            { text: "Walk beside Aurae and ask about her pendant.", next: "woods_journey_aurae" },
+            { text: "Take the rear guard and keep an eye on the shadows.", effects: { playerDex: 1 }, next: "woods_journey_rear" }
+        ]
+    },
+
+    woods_journey_hyacinth: {
+        text: `You fall in step beside the heavily armored Crown Princess. She moves with a disciplined rhythm, her hand never straying far from her broadsword. "The Damned are evolving," she murmurs quietly, perhaps speaking more to herself than you. "They are organizing. What you fought back there was merely a mindless drone, but there are whispers of Heralds uniting them into a chaotic hierarchy."
+        
+        She glances at you. "If you are to travel with us, do not hesitate if we are attacked. Hesitation breeds death."`,
+        choices: [
+            { text: "I understand.", next: "campfire_rest" },
+            { text: "I don't need a lecture on survival.", effects: { playerKar: -5 }, next: "campfire_rest" }
+        ]
+    },
+
+    woods_journey_aurae: {
+        text: `You drop back slightly to match Aurae's lighter pace. Up close, the craftsmanship of her pendant is astonishing. "It's beautiful, isn't it?" she says, noticing your gaze. "I designed it myself. The silver is enchanted to lightly repel necrotic energies, and the platinum gold chain ensures it cannot be easily severed in a scuffle."
+        
+        She smiles, though it doesn't quite reach her eyes. "A small comfort in a decaying world. It pays to be prepared."`,
+        choices: [
+            { text: "It's a brilliant design.", effects: { playerCha: 1 }, next: "campfire_rest" },
+            { text: "Jewelry won't stop a monster's claws.", next: "campfire_rest" }
+        ]
+    },
+
+    woods_journey_rear: {
+        text: `You drop to the back of the formation, your senses hyper-tuned to the rustling of the dead leaves and snapping twigs in the deep forest. You notice claw marks gouged into the trunks of the ancient trees—signs of Agile creatures that hunt in the canopy. You mentally prepare yourself for ambushes from above.`,
+        choices: [
+            { text: "Continue the march.", next: "campfire_rest" }
+        ]
+    },
+
+    campfire_rest: {
+        text: `Hours later, a small, concealed campfire is built beneath the hollowed roots of a massive oak. The fire casts long, dancing shadows. Hyacinth sits rigidly, refusing to remove her armor, while Aurae warms her hands by the flames.
+        
+        "We take turns on watch," Hyacinth dictates. "I will take the first. You," she points to you, "will take the second. Aurae will sleep."
+        
+        Before you can settle down, the silence of the woods is shattered by a piercing, unearthly shriek from the canopy above. A Shadow Stalker drops from the branches, its limbs twisted and unnaturally long, aiming straight for Aurae!`,
+        onEnter: () => {
+            unlockIndex("Damned", "damned_stalker");
+        },
+        choices: [
+            { 
+                text: "Intercept the beast! (Combat)", 
+                onClick: () => { triggerCombatTutorial("shadow_stalker", "after_stalker_combat"); } 
+            }
+        ]
+    },
+
+    after_stalker_combat: {
+        text: `The creature dissolves into a puddle of black ichor. Hyacinth lowers her blade, having barely had time to draw it before you handled the threat. She nods at you—a rare gesture of grudging respect. 
+        
+        "You possess adequate reflexes," she admits, sheathing her sword. Aurae looks relieved, clutching her silver pendant tightly. 
+        
+        "Let's break camp," Hyacinth orders immediately. "Blood attracts more of them. We press on through the night."`,
+        choices: [
+            { text: "Gather your things and follow.", next: "morning_departure" },
+            { text: "Complain about the lack of sleep.", effects: { playerKar: -5 }, next: "morning_departure" }
+        ]
+    },
+
+    morning_departure: {
+        text: `The oppressive canopy of the Noctus Woods slowly begins to thin as dawn approaches, though the sky remains a sickly, bruised purple. As you walk, the faint scent of sulfur and crushed herbs drifts through the air. 
+        
+        Up ahead, a wooden cart is overturned on the path. A robed figure—an alchemist by the look of the satchels strewn about—is cornered against a rocky embankment by a swarm of shifting, fleshy masses. 
+        
+        "Flesh Crawlers," Hyacinth spits in disgust. "Parasitic spawn. We shouldn't waste time, but..." She looks at the alchemist, torn between duty to her sister and duty to a citizen.`,
+        onEnter: () => {
+            unlockIndex("Damned", "damned_parasite");
+        },
+        choices: [
+            { text: "(Heroic) I'll save him. Keep Aurae safe.", effects: { playerKar: 10 }, next: "alchemist_combat" },
+            { text: "(Pragmatic) We should leave him. It's too risky.", next: "alchemist_abandoned" },
+            { text: "(Greedy) I'll help him if he pays up.", reqText: "Charisma 4+", condition: () => player.playerCha >= 4, next: "alchemist_combat" }
+        ]
+    },
+
+    alchemist_combat: {
+        text: `You draw your weapons and charge the writhing mass of corrupted flesh. The Crawlers turn their attention to you, their bodies pulsing violently. They look weak, but you recall the Codex mentioning these creatures split apart when dealt fatal damage if you aren't careful.`,
+        choices: [
+            { 
+                text: "Engage the Swarm (Combat)", 
+                onClick: () => { triggerCombatTutorial("flesh_crawler", "alchemist_reward"); } 
+            }
+        ]
+    },
+
+    alchemist_abandoned: {
+        text: `Hyacinth nods grimly. "A harsh truth of this era. We cannot save everyone if it means losing the Crown Princess." You bypass the struggle, ignoring the screams that are soon cut short by the wet sounds of tearing flesh. 
+        
+        Aurae looks sickened, refusing to look at either of you for the next several miles.`,
+        choices: [
+            { text: "Continue the march in silence.", next: "deep_woods_ruins" }
+        ]
+    },
+
+    alchemist_reward: {
+        text: `The last of the parasitic spawn dissolves into a foul-smelling mist. The alchemist falls to his knees, gasping for air. "Thank the Light," he wheezes. "I thought I was going to be consumed."
+        
+        He rummages through his overturned satchels, pulling out a vial of glowing, viscous green liquid. "I have no coin, traveler. But I am a master of toxins. Take this venom extract. Coat your blade with it; it will seep into the veins of your enemies and rot them from the inside out."
+        
+        (You obtained an exclusive ability: Venom-Tipped Blade!)`,
+        onEnter: () => {
+            player.upgrades['venom_edge'] = true;
+        },
+        choices: [
+            { text: "Thank him and return to the princesses.", next: "deep_woods_ruins" }
+        ]
+    },
+
+    deep_woods_ruins: {
+        text: `By midday, the trees give way to the skeletal remains of an ancient border village, long abandoned during the first great purges. The structures are barely standing, choked by thorny, blackened vines that seem to pulse with a dark heartbeat.
+        
+        "We are close to Imperium territory," Hyacinth notes, consulting a battered map. "Once we pass through these ruins, we will find the King's Highway. It leads directly to the capital gates."
+        
+        Aurae shivers, stepping carefully over a pile of shattered cobblestones. "This place feels completely saturated with chaotic magic."`,
+        choices: [
+            { text: "Scout ahead for danger.", effects: { playerInt: 1 }, next: "ruins_exploration" },
+            { text: "Stay close to Aurae.", next: "ruins_exploration" },
+            { text: "Let Hyacinth lead the way.", next: "ruins_exploration" }
+        ]
+    },
+
+    ruins_exploration: {
+        text: `As you navigate the rubble, the ground suddenly trembles. The blackened vines snap and writhe as a massive figure hauls itself out from the collapsed cellar of a ruined tavern. 
+        
+        It is a Corrupted Brute—a former laborer whose flesh has mutated into thick, hardened armor plating that fuses with rusted iron tools. It roars, a deafening sound that shakes dust from the surrounding walls, and levels a massive sledgehammer in your direction.
+        
+        Hyacinth shoves Aurae behind her. "Heavy armor! Standard strikes will barely dent that plating. Focus your force to break its outer shell!"`,
+        onEnter: () => {
+            unlockIndex("Damned", "damned_brute");
+        },
+        choices: [
+            { 
+                text: "Face the Brute (Combat)", 
+                onClick: () => { triggerCombatTutorial("corrupted_brute", "ruins_aftermath"); } 
+            }
+        ]
+    },
+
+    ruins_aftermath: {
+        text: `The behemoth crashes to the earth, its thick armored carapace shattering into a thousand pieces as the dark magic animating it dissipates. You are panting, your muscles burning from the sheer force required to break through its defenses.
+        
+        Hyacinth walks over and inspects the corpse. "Impressive. Most local mercenaries would have been crushed into paste." She looks at you, evaluating your worth. "The military could use someone with your capabilities."
+        
+        Aurae steps out from hiding, dusting off her cloak. "Let's not draft them just yet, sister. We still have to make it home."`,
+        choices: [
+            { text: "I'm not looking to join the army.", next: "border_approach" },
+            { text: "I'd be honored to serve.", effects: { playerKar: 5 }, next: "border_approach" },
+            { text: "Depends on the pay.", effects: { playerGold: 10 }, next: "border_approach" }
+        ]
+    },
+
+    border_approach: {
+        text: `Leaving the ruined village behind, the twisted terrain of the Noctus Woods finally recedes. Before you lies a vast, sweeping plain of amber grass, bisected by a massive, impeccably paved stone road: The King's Highway. 
+        
+        In the distance, the towering, pristine white walls of the Imperium Capital rise against the horizon, gleaming under the afternoon sun like a beacon of absolute order. The sight is breathtaking, a sharp contrast to the post-apocalyptic decay you've been tramping through.`,
+        choices: [
+            { text: "It's magnificent.", next: "capital_gates" },
+            { text: "A shiny fortress hiding from a dying world.", effects: { playerInt: 1 }, next: "capital_gates" },
+            { text: "Stay silent and keep walking.", next: "capital_gates" }
+        ]
+    },
+
+    capital_gates: {
+        text: `The journey along the highway is swift and blessedly devoid of monsters. As you approach the colossal steel gates of the capital, two dozen elite Imperius Sentinels snap to attention, crossing their halberds. 
+        
+        "Halt! State your business!" the gate captain barks, before his eyes widen at the sight of Hyacinth's armor and face. He immediately drops to one knee. "Crown Princess! We... we had search parties combing the eastern ridges for you!"
+        
+        "Stand up, Captain," Hyacinth orders, her regal authority fully asserting itself. "Open the gates. My sister and I have returned. And this citizen is with us."`,
+        choices: [
+            { text: "Follow them inside.", next: "act_one_ending" }
+        ]
+    },
+
+    act_one_ending: {
+        text: `The heavy gates groan open, revealing the bustling, affluent streets of the capital. It is a different world entirely. Merchants peddle exotic wares, nobles in silk finery sneer at the dirt on your boots, and the shadow of the Queen's Spire looms over it all.
+        
+        Hyacinth turns to you. "My duty is to report to Queen Valoria immediately. I will dispatch guards to find you quarters."
+        
+        Before she can, Aurae places a hand on your arm. "Nonsense. They saved my life. They will stay with me in the royal guest wing," Aurae insists, her melodic voice leaving no room for argument. "At my behest. I need a competent bodyguard anyway."
+        
+        Hyacinth glares but doesn't argue, exhausted from the journey. You realize that by agreeing to stay with the rebellious Princess, you have just stepped into a political labyrinth far more dangerous than the Damned in the woods.`,
+        choices: [
+            { text: "Follow them into the palace.", next: "act2_palace_arrival" }
+        ]
+    },
+
+act2_palace_arrival: {
+    text: `The grand gates of the Imperium Citadel close behind you with a thunderous clatter. Towering marble pillars and banners of gold and crimson stretch out across the vast courtyard. 
+
+Hyacinth adjusts her heavy plate armor and turns to her sister. "Take our guest to the guest wing. I must brief Mother immediately."
+
+Aurae gives a dramatic bow. "As you command, dear sister." Once Hyacinth strides away, Aurae winks at you. "Follow me before the guards decide you look too untamed for royal carpets."`,
+    choices: [
+        { text: "Follow Aurae to the guest wing.", next: "act2_guest_quarters" }
+    ]
+},
+
+act2_guest_quarters: {
+    text: `The guest quarters are ridiculously opulent. Silk sheets, gilded mirrors, and a bath filled with warm lavender water that seems almost silly after sleeping in the muddy Noctus Woods.
+
+Aurae leans against the doorframe, admiring the luxury. "Not bad, right? Though I personally find satin blankets slippery. I once fell off my bed trying to read a book on weapon blacksmithing." She laughs softly, running a finger over her silver dagger pendant.
+
+Before you can relax, a high-ranking Royal Guard knocks crisply on the door post. "The Queen requests your presence in the Great Audience Chamber. Immediately."`,
+    choices: [
+        { text: "Accompany the guards to the throne room.", next: "act2_throne_summons" }
+    ]
+},
+
+act2_throne_summons: {
+    text: `You and Aurae are escorted into the cavernous throne room. High above on a dais of obsidian and white stone sits Queen Valoria. 
+
+Her gaze is sharp enough to cut iron, and an ethereal, shimmering aura subtly surrounds her—a testament to her legendary Magic Reflection capabilities. Hyacinth stands at her right hand, arms crossed over her breastplate.
+
+"So," Queen Valoria's voice echoes off the marble walls, cold and commanding. "This is the outsider who dragged my daughters back from the wilderness."`,
+    onEnter: () => {
+        unlockIndex("Imperius", "imp_queen");
+    },
+    choices: [
+        { text: "(Respectful) Your Majesty, I merely protected the Princesses.", effects: { playerKar: 5, playerCha: 1 }, next: "act2_queen_confrontation_1" },
+        { text: "(Blunt) Hyacinth dragged me here, actually.", next: "act2_queen_confrontation_1" },
+        { text: "(Silent) Bow your head and stay silent.", effects: { playerInt: 1 }, next: "act2_queen_confrontation_1" }
+    ]
+},
+
+act2_queen_confrontation_1: {
+    text: `Queen Valoria rises slightly from her throne. "My daughter Hyacinth tells me you slew a Damned near our borders with notable skill. But you have also learned of Aurae's reckless flight from these walls."
+
+She steps down the dais, her heavy velvet robes trailing behind her. "The Damned are not merely feral beasts. Overlord Korus commands them from the Infernal Lands. His corruption seeks royal blood to break the ancient wards holding his army at bay."`,
+    choices: [
+        { text: "Who is Korus to you and the Kingdom?", next: "act2_queen_confrontation_2" }
+    ]
+},
+
+act2_queen_confrontation_2: {
+    text: `Valoria's eyes harden. "Korus was the first of the Damned—a ancient general who willingly bound his soul to the Dark God Tazak millennia ago. He believes the Imperium is a false illusion waiting to rot. The Kingdom's policy is absolute quarantine and swift extermination of anyone touched by his mark."
+
+Aurae flinches slightly at the word 'extermination', clutching her pendant tighter. Hyacinth notices her sister's reaction and shifts uncomfortably in her heavy armor.`,
+    choices: [
+        { text: "Continue listening.", next: "act2_queen_confrontation_3" }
+    ]
+},
+
+act2_queen_confrontation_3: {
+    text: `Valoria glares down at you. "You know too much about royal matters now. Until I am convinced your loyalty lies with Imperium, you will remain within the palace bounds under watchful guard."
+
+Hyacinth steps forward. "Mother, they fought bravely in the woods. They saved an alchemist and stood beside us."
+
+"And they shall be rewarded with safe lodging," Valoria replies sternly. "Dismissed."`,
+    choices: [
+        { text: "Return to the guest wing.", next: "act2_queen_verdict" }
+    ]
+},
+
+act2_queen_verdict: {
+    text: `The meeting leaves a heavy tension in the air. That night, unable to sleep in the quiet palace, you slip out to the secluded Royal Gardens under the starlight.
+
+Among the glowing moonlight blossoms, you hear the quiet sound of charcoal scratching against parchment. Aurae is sitting on a stone bench, furiously sketching in a small leather notebook.`,
+    choices: [
+        { text: "Approach Aurae quietly.", next: "act2_aurae_gardens_1" }
+    ]
+},
+
+act2_aurae_gardens_1: {
+    text: `She looks up, startled, before relaxing and offering a small, playful smirk. "Couldn't sleep either? The silk sheets too smooth for a seasoned warrior?"
+
+She turns her sketchbook toward you. On the page is a detailed, intricate drawing of a character clad in dark fantasy armor with sharp geometric shoulder plates. 
+
+"I design pieces when I'm stressed," she says softly. "Jewelry, armor, weapons... It keeps my hands busy so my mind doesn't wander into dark places."`,
+    choices: [
+        { text: "Your drawings are incredible.", effects: { playerCha: 1 }, next: "act2_aurae_gardens_2" },
+        { text: "Why are you stressed?", next: "act2_aurae_gardens_2" }
+    ]
+},
+
+act2_aurae_gardens_2: {
+    text: `Aurae closes the sketchbook and sets it aside. "Hyacinth is the perfect warrior daughter. My mother is the unyielding monarch. And me? I'm the fragile secret they feel they constantly have to guard."
+
+She gazes up at the moon. "They love me... I know they do. But beneath that love, I see the way they look at me sometimes. They're afraid of me."`,
+    choices: [
+        { text: "Why would they be afraid of you?", next: "act2_aurae_gardens_3" }
+    ]
+},
+
+act2_aurae_gardens_3: {
+    text: `Before she can answer, Aurae suddenly gasps, clutching her chest. She collapses off the bench onto her knees!
+
+Her breathing turns ragged, and right before your eyes, dark, pulsing necrotic lines surge across her neck and wrists—the undeniable, ink-like marks of a Damned! Her eyes flicker with a dangerous crimson light before she forces a deep breath, shuddering violently as the marks slowly recede back under her skin.`,
+    choices: [
+        { text: "Help her up! Are you okay?!", next: "act2_aurae_revelation_1" }
+    ]
+},
+
+act2_aurae_revelation_1: {
+    text: `She leans heavily against you, trembling. "I'm... I'm okay. It's passing."
+
+She looks up at you with raw, vulnerable dread. "I'm a Damned... sometimes. I don't know why or how. It started months ago. The corruption comes in waves, trying to claim my mind, but my will keeps fighting it off."`,
+    choices: [
+        { text: "Does your family know?", next: "act2_aurae_revelation_2" }
+    ]
+},
+
+act2_aurae_revelation_2: {
+    text: `"My mother suspects something is wrong, and Hyacinth fears it," Aurae whispers. "If my mother knew I was infected, her 'absolute policy' would mean executing me or locking me in the deepest vault beneath the capital."
+
+She looks straight into your eyes, waiting for your reaction to her terrifying curse.`,
+    choices: [
+        { text: "(Sympathetic) You're still yourself. I won't turn on you.", effects: { playerKar: 10, playerCha: 1 }, next: "act2_aurae_choice_sympathy" },
+        { text: "(Vindictive) You're a ticking bomb! This is insane!", effects: { playerKar: -5 }, next: "act2_aurae_choice_fear" },
+        { text: "(Analytical) Korus's curse functions differently in you. Why?", effects: { playerInt: 2 }, next: "act2_aurae_choice_curiosity" }
+    ]
+},
+
+act2_aurae_choice_sympathy: {
+    text: `A tear escapes her eye, though she quickly wipes it away with a defiant laugh. "Thank you... You have no idea how much it means to hear someone say that without pity or horror in their voice."`,
+    choices: [
+        { text: "Listen to her plan.", next: "act2_aurae_proposal" }
+    ]
+},
+
+act2_aurae_choice_fear: {
+    text: `Aurae flinches, lowering her gaze. "I know it's terrifying. Believe me, I live with this terror every single second. But I am still in control."`,
+    choices: [
+        { text: "Listen to her plan.", next: "act2_aurae_proposal" }
+    ]
+},
+
+act2_aurae_choice_curiosity: {
+    text: `Aurae nods slowly. "I've wondered the same thing. My silver pendant helps suppress it, but the root cause lies with Korus himself. The infection is tied to his core soul."`,
+    choices: [
+        { text: "Listen to her plan.", next: "act2_aurae_proposal" }
+    ]
+},
+
+act2_aurae_proposal: {
+    text: `Aurae stands tall, her resolve hardening. "I cannot stay here waiting to turn into a monster or be thrown into a dungeon. I need to travel to the Infernal Lands—Korus's home territory—and kill Overlord Korus himself. It's the only way to sever the curse permanently."
+
+She holds out her hand to you. "I can't do it alone. I need someone who isn't bound by royal duty or fear. Will you accompany me?"`,
+    choices: [
+        { text: "(Pledge) I'll stand by you to the end.", effects: { playerKar: 10 }, next: "act2_aurae_pledge" },
+        { text: "(Pragmatic) If Korus dies, the realm is safer anyway. I'm in.", next: "act2_aurae_pledge" }
+    ]
+},
+
+act2_aurae_pledge: {
+    text: `Before you can step forward, a torch flare illuminates the garden path. An Imperius Sentinel patrolling the perimeter rounds the corner!
+
+The guard catches the fading dark glow of the necrotic lines still lingering on Aurae's skin. "A Damned in the Royal Gardens!" the guard shouts, drawing a heavy broadsword. "Traitor! Stand down!"
+
+Aurae reaches for her dagger. "We have to quiet him before he alerts the entire citadel!"`,
+    choices: [
+        { text: "Protect Aurae! (Combat)", onClick: () => { triggerCombatTutorial("imp_sentinel", "act2_after_guard_combat"); } }
+    ]
+},
+
+act2_after_guard_combat: {
+    text: `The Sentinel falls to the stone pavers with a heavy clatter. Aurae gasps, looking back toward the lit windows of the palace where alarm bells suddenly begin to peal!
+
+"The guard's shouting alerted the watch!" Aurae cries. "We have to flee NOW!"`,
+    choices: [
+        { text: "Follow Aurae into the escape tunnels.", next: "act2_palace_flight" }
+    ]
+},
+
+act2_palace_flight: {
+    text: `Aurae leads you down into the palace cellars, shoving aside a heavy wine rack to reveal an ancient servant secret passage. 
+
+You navigate the claustrophobic, torch-lit tunnels beneath the capital as footsteps echo far behind you. Hyacinth's voice booms through the entryways: "Aurae! Stop! Don't do this!"
+
+Aurae doesn't look back. She pushes through a iron grate at the tunnel's end, bursting out into the moonlit aqueducts outside the capital walls.`,
+    choices: [
+        { text: "Flee into the night road.", next: "act2_city_exit" }
+    ]
+},
+
+act2_city_exit: {
+    text: `By dawn, the white towers of the capital are just distant silhouettes on the horizon. You and Aurae catch your breath beneath the shade of a weeping willow along the King's Highway heading south towards the Infernal Lands.
+
+Aurae pulls her hood up over her face, sighing softly. "Well... no going back now. We're officially fugitives of the Imperium."`,
+    choices: [
+        { text: "What's our path to the Infernal Lands?", next: "act2_road_fugitives" }
+    ]
+},
+
+act2_road_fugitives: {
+    text: `Aurae pulls out a crude travel map. "We must cross the Southern Border Bridge, but the highway is swarming with Imperius patrols searching for us. We'll need supplies and information."
+
+As if on cue, a colorful, creaking wagon comes trundling down the dirt road toward you. Driving it is a scruffy merchant humming a surprisingly upbeat tune.`,
+    choices: [
+        { text: "Flag down the merchant.", next: "act2_npc_merchant" }
+    ]
+},
+
+act2_npc_merchant: {
+    text: `The merchant pulls his oxen to a halt. "Greetings, travelers! Name's Barnaby, purveyor of fine goods and rare antiquities!" He squints at Aurae's hood, then at your dusty gear.
+
+"You look like folks who need stealth or speed. Though if you're fleeing the capital watch... my prices might carry a small 'discretion tax'." He winks slyly.`,
+    choices: [
+        { text: "(Side Quest) Help him retrieve his lost supply crate in exchange for passage.", next: "act2_merchant_help" },
+        { text: "(Bribe) Pay him 20 Gold for information on patrol routes.", reqText: "Gold 20+", condition: () => player.playerGold >= 20, next: "act2_merchant_bribe" }
+    ]
+},
+
+act2_merchant_help: {
+    text: `Barnaby grins. "A group of wild river-geese knocked my crate of fermented turnip wine into the nearby ravine. Get it back, and I'll tell you how to bypass the main road scouts."
+
+You hike down to the ravine, dodge a flock of hilariously aggressive geese, and haul the crate back up. Barnaby wipes a tear of joy. "Ah, turnip wine—cures gout and builds character! Take the lower forest trail to avoid the main highway scouts."`,
+    onEnter: () => { player.playerGold += 20; },
+    choices: [
+        { text: "Take the forest trail.", next: "act2_imperium_patrol_encounter" }
+    ]
+},
+
+act2_merchant_bribe: {
+    text: `Barnaby pockets your gold with a broad smile. "Pleasure doing business! Take the lower forest trail—the main highway is crawled with Frontier Scouts looking for a runaway girl and her bodyguard."`,
+    onEnter: () => { player.playerGold -= 20; },
+    choices: [
+        { text: "Take the forest trail.", next: "act2_imperium_patrol_encounter" }
+    ]
+},
+
+act2_imperium_patrol_encounter: {
+    text: `Despite Barnaby's tip, an agile Imperius Frontier Scout drops from a tree branch directly in front of you!
+
+"Halt, fugitives!" the scout yells, raising an agile longbow. "The Queen's bounty on your heads is substantial!"`,
+    onEnter: () => {
+        unlockIndex("Imperius", "imp_scout");
+    },
+    choices: [
+        { text: "Engage the Scout! (Combat)", onClick: () => { triggerCombatTutorial("imp_scout", "act2_after_scouts"); } }
+    ]
+},
+
+act2_after_scouts: {
+    text: `The scout is dispatched. While checking the scout's satchel for supplies, Aurae suddenly bursts out laughing.
+
+"What's so funny?" you ask.
+
+She holds up an official Imperium Wanted Poster. "Look at these drawings of us! They drew you with a ridiculously massive chin, and they drew me looking like an angry, chubby goblin!"`,
+    choices: [
+        { text: "(Laugh) That's completely terrible artist work.", effects: { playerCha: 1 }, next: "act2_wanted_poster_joke" },
+        { text: "(Focused) At least it means guards won't easily recognize our real faces.", effects: { playerInt: 1 }, next: "act2_wanted_poster_joke" }
+    ]
+},
+
+act2_wanted_poster_joke: {
+    text: `Aurae folds up the terrible wanted poster and tucks it into her pocket. "I'm keeping this for my art collection."
+
+By nightfall, you make camp near a tranquil waterfall. As the campfire crackles, Aurae gazes into the flames, her tone turning reflective.`,
+    choices: [
+        { text: "Ask her about Korus and the Damned lands.", next: "act2_korus_lore_1" }
+    ]
+},
+
+act2_korus_lore_1: {
+    text: `"Korus wasn't born a monster," Aurae explains softly. "Centuries ago, he was a noble warlord who tried to save his dying kingdom from famine. He traded his humanity to the Dark God Tazak for power. But Tazak twisted the pact—making Korus the host of an eternal chaotic curse."
+
+She touches her throat. "The Damned aren't just an army; they are tethered to his soul. If Korus falls, the necrotic curse disintegrates across the world."`,
+    choices: [
+        { text: "Rest up for the morning journey.", next: "act2_sidequest_village" }
+    ]
+},
+
+act2_sidequest_village: {
+    text: `The next morning brings you to Oakhaven, a troubled border village. In the town square, a corrupt Imperius Order Inquisitor and his guards are harassing huddled villagers.
+
+"Pay your 'Purification Taxes'!" the Inquisitor shouts. "Or I will declare this entire village corrupt Damned sympathizers and burn your crops!"`,
+    onEnter: () => {
+        unlockIndex("Imperius", "imp_inquisitor");
+    },
+    choices: [
+        { text: "(Heroic) Step in and stop the Inquisitor!", effects: { playerStr: 2 }, next: "act2_inquisitor_confrontation" },
+        { text: "(Bribe) Bribe him to leave the villagers alone.", reqText: "Gold 30+", condition: () => player.playerGold >= 30, next: "act2_inquisitor_bribe" }
+    ]
+},
+
+act2_inquisitor_confrontation: {
+    text: `You draw your blade and step into the town square. "Leave these people alone, tyrant!"
+
+The Inquisitor sneers, channeling glowing divine magic into his staff. "A blasphemer steps forward! Guards, purge them!"`,
+    choices: [
+        { text: "Fight the Inquisitor! (Combat)", onClick: () => { triggerCombatTutorial("imp_inquisitor", "act2_after_inquisitor"); } }
+    ]
+},
+
+act2_inquisitor_bribe: {
+    text: `You toss a heavy pouch of gold at the Inquisitor's feet. He inspects the coin, chuckles greasy satisfaction, and orders his guards to withdraw. The villagers shower you with heartfelt blessings.`,
+    onEnter: () => { player.playerGold -= 30; player.playerKar += 10; },
+    choices: [
+        { text: "Continue through the village.", next: "act2_after_inquisitor" }
+    ]
+},
+
+act2_after_inquisitor: {
+    text: `The villagers gift you fresh provisions and coin for your bravery before you leave Oakhaven. 
+
+Later that evening along the trail, Aurae decides to try cooking dinner using dried rations over the campfire. The result is a blackened, smoking blob of unidentifiable char.`,
+    onEnter: () => { player.playerGold += 25; },
+    choices: [
+        { text: "(Tease) Did you use pyromancy on this meat?", next: "act2_road_banter_cooking" },
+        { text: "(Polite) Eat it bravely without complaining.", effects: { playerKar: 5 }, next: "act2_road_banter_cooking" }
+    ]
+},
+
+act2_road_banter_cooking: {
+    text: `Aurae laughs sheepishly, tossing the charred ration away. "Hey! I grew up with palace chefs! I've never had to roast meat over a campfire before."
+
+She sits beside you, pulling her knees to her chest. "Thank you... for taking care of me out here. I know I can be a handful."`,
+    choices: [
+        { text: "You're doing great, Princess.", effects: { playerCha: 1 }, next: "act2_ambush_garrison" }
+    ]
+},
+
+act2_ambush_garrison: {
+    text: `The next afternoon, the trees clear to reveal the massive border fortress guarding the bridge to the Infernal Lands. Standing atop the bridge is an imposing Imperius Garrison Captain clad in heavy plate armor.
+
+"Halt! Princess Aurae, surrender by order of Queen Valoria!" the Garrison Captain roars, drawing a massive warhammer. "You shall not pass into the realm of Korus!"`,
+    onEnter: () => {
+        unlockIndex("Imperius", "imp_captain");
+    },
+    choices: [
+        { text: "Break through the Garrison! (Combat)", onClick: () => { triggerCombatTutorial("imp_captain", "act2_garrison_victory"); } }
+    ]
+},
+
+act2_garrison_victory: {
+    text: `The Garrison Captain collapses, his heavy hammer clattering onto the stone bridge. Aurae breathes a heavy sigh of relief as you both cross the fortress bridge.
+
+Beyond lies the edge of the border: where green grass ends and jagged, scorched obsidian earth begins.`,
+    choices: [
+        { text: "Approach the border threshold.", next: "act2_border_checkpoint" }
+    ]
+},
+
+act2_border_checkpoint: {
+    text: `The sky ahead turns a dark, bruised crimson, heavy with ash and the smell of sulfur. You stand right at the doorway to Korus's Infernal Lands.
+
+Suddenly, thunderous hooves ring out behind you! Hyacinth gallops up on her armored warhorse, accompanied by elite Sun Templars! She leaps off her mount, broadsword drawn.`,
+    onEnter: () => {
+        unlockIndex("Imperius", "imp_templar");
+    },
+    choices: [
+        { text: "Face Hyacinth!", next: "act2_hyacinth_chase" }
+    ]
+},
+
+act2_hyacinth_chase: {
+    text: `Hyacinth's eyes are filled with desperate grief beneath her helmet. "Aurae! Please! Mother knows about your mark! She doesn't want to execute you—she wants the royal court mages to seal you in sanctuary!"
+
+Aurae steps back toward the scorched border line. "Sanctuary?! You mean a gilded cage where I rot while Korus controls my soul?! No, sister! I'm going to kill him!"`,
+    choices: [
+        { text: "Stand between Hyacinth and Aurae.", next: "act2_hyacinth_dialogue" }
+    ]
+},
+
+act2_hyacinth_dialogue: {
+    text: `Hyacinth levels her sword at you. "Move aside, outsider! I won't let you lead my sister to her death in Korus's domain!"
+
+"They aren't leading me—they're helping me!" Aurae screams.
+
+Hyacinth signals her elite Sun Templar guard. "Forgive me, sister!"`,
+    choices: [
+        { text: "Defend Aurae against the Sun Templar! (Combat)", onClick: () => { triggerCombatTutorial("imp_templar", "act2_after_templar_combat"); } }
+    ]
+},
+
+act2_after_templar_combat: {
+    text: `The Sun Templar falls back, his shield shattered. Hyacinth drops to one knee, panting and bleeding from her arm, her sword knocked from her grasp.
+
+Aurae steps forward, her eyes glistening with tears. She doesn't strike her sister. Instead, she gently places her silver dagger pendant in Hyacinth's trembling hand.`,
+    choices: [
+        { text: "Watch the sisters' final farewell.", next: "act2_hyacinth_standoff" }
+    ]
+},
+
+act2_hyacinth_standoff: {
+    text: `"Keep my design, Hyacinth," Aurae whispers softly. "If I don't return, know that I fought for my own soul."
+
+Hyacinth looks up, her voice cracking with rare emotion. "...Bring her back alive, warrior. Or I will hunt you to the ends of the world."`,
+    choices: [
+        { text: "Turn and step across the border with Aurae.", next: "act2_threshold_cross" }
+    ]
+},
+
+act2_threshold_cross: {
+    text: `You and Princess Aurae step across the threshold into the Infernal Lands. 
+
+The air grows hot and thick with cinder. In the far distance, towering black volcanic spires rise against a sky of red fire and swirling dark magic—the domain of Overlord Korus.
+
+Aurae turns to you, her hood pulled back, a resolute smile on her face despite the terrifying realm ahead. "Well partner... welcome to hell."`,
+    choices: [
+        { text: "Turn and step across the border with Aurae.", next: "act3_start" }
+           ]
+    },
+
+act3_start: {
+        text: `The border cross into the Infernal Lands is stark. The sky instantly chokes with ash, revealing a brutal, post-apocalyptic world ruled by the Four Horsemen of Tazak's dark army. 
+        
+        The air is thick with chaotic energy. Before you even have time to take in the wasteland, a massive Infernal Vanguard steps into your path, wielding a molten greataxe.`,
+        onEnter: () => { unlockIndex("Damned", "damned_guard"); },
+        choices: [
+            { 
+                text: "Brace yourself. (Combat)", 
+                onClick: () => { triggerCombatTutorial("infernal_guard", "act3_fortress"); } 
+            }
+        ]
+    },
+
+    act3_fortress: {
+        text: `You wipe the black blood from your blade. The Vanguard was tough, but the towering obsidian spires of Korus' fortress loom ahead. 
+        
+        You and Aurae fight your way through the jagged courtyards, the combat scaling fiercely with every step, until you finally reach the throne room.
+        
+        The only was to accurately describe it is vast. Jagged columns prop up a high ceiling emboldened with images of death and infection. The path to the throne is crimson carpet the colour of blood. And on the throne is Overlord Korus himself.
+
+He;s sharply, hauntingly handsome in the way you'd expect of something more than human. Sharp lines as if he's carved with marble, dark veins marking his true nature.`,
+        choices: [
+            { text: "Draw your weapons.", next: "act3_korus_reveal" },
+            { text: "Listen to what he has to say.", next: "act3_korus_reveal" }
+        ]
+    },
+
+    act3_korus_reveal: {
+        text: `Korus doesn't draw a weapon. He simply looks at Aurae with a cold, tragic smile. "My beautiful daughter," he breathes.
+        
+        Aurae freezes. Korus descends the steps, ignoring your hostility. He explains his origins—how he was the first Damned, how before the curse fully took his mind, he and Queen Valoria loved each other. How Aurae is the child of both the Light and the Damned.
+        
+        Aurae is in absolute shock, her silver pendant trembling against her chest. Before she can process this, the heavy doors of the throne room blast open.`,
+        choices: [
+            { text: "Turn to face the intruders.", next: "act3_imperius_arrives" }
+        ]
+    },
+
+    act3_imperius_arrives: {
+        text: `The Imperius army pours into the chamber, led by Hyacinth and Queen Valoria herself. 
+        
+        The Queen is a terrifying sight. Her armor is a masterwork of intimidating features and a strictly non-sexualized design, heavy overlapping steel forged exclusively for domination and war. 
+        
+        Korus’s gentle demeanor vanishes. "You never told her?" he snarls at Valoria, genuinely offended. "You let her think she was a monster?"`,
+        onEnter: () => { unlockIndex("Imperius", "imp_queen_true"); },
+        choices: [
+            { text: "Watch the chaos unfold.", next: "act3_korus_massacre" }
+        ]
+    },
+
+    act3_korus_massacre: {
+        text: `In a blur of necrotic speed, Korus unleashes a wave of dark magic that instantly disintegrates the immediate royal guard. He seizes Queen Valoria and Hyacinth by their throats, pinning them against the obsidian pillars.
+        
+        He turns to Aurae, ignoring his captives' gasps. "Join me, Aurae. With your uncorrupted magic and my strength, we can rule this broken world together."
+        
+        Aurae looks at the mother who lied to her, the sister who caged her, and the father who is a monster. She turns to you for guidance.`,
+        choices: [
+            { text: "(High Karma) We fight him. Together.", reqText: "Karma 50+", condition: () => player.playerKar >= 50, next: "act3_aurae_buff" },
+            { text: "(Low Karma) Kill him. He's a threat to us.", reqText: "Karma < 50", condition: () => player.playerKar < 50, next: "act3_aurae_buff" },
+            { text: "Whatever you choose, I stand with you.", next: "act3_aurae_buff" }
+        ]
+    },
+
+    act3_aurae_buff: {
+        text: `Aurae nods, her eyes hardening. "I belong to no one," she snaps at Korus. 
+        
+        She places a hand on your shoulder, channeling her pure royal magic into your veins. You feel a massive surge of power. (Aurae's Blessing: +5 to all stats, +500 Max Health). 
+        
+        Korus sighs. "Then you will learn the hard way."
+
+(If you have not yet, go to the Codex and buy some more upgrades!)`,
+        onEnter: () => {
+            player.maxHealth += 500;
+            player.playerHealth = player.maxHealth;
+            player.playerStr += 5;
+            player.playerInt += 5;
+            player.playerDex += 5;
+            updateStats();
+        },
+        choices: [
+            { 
+                text: "Face the Overlord. (Boss Combat)", 
+                onClick: () => { triggerCombatTutorial("korus_boss", "act3_korus_defeated"); } 
+            }
+        ]
+    },
+
+    act3_korus_defeated: {
+        text: `You shatter Korus' final defense, driving him to his knees. He is gasping for air, his dark magic sputtering out. 
+        
+        Aurae steps forward, summoning a blade of pure, concentrated light. She is poised to deal the final blow. You step beside her, your own weapon drawn.`,
+        choices: [
+            { text: "(Mercy) Stay your hand. We are better than him.", effects: { playerKar: 20 }, next: "act3_spare_korus" },
+            { text: "(Execute) End him. Strike him down.", effects: { playerKar: -20 }, next: "act3_kill_korus" }
+        ]
+    },
+
+    act3_spare_korus: {
+        text: `You place a hand on Aurae's arm. "Don't. If you do this, you become exactly what they fear."
+        
+        Aurae looks at you, her face twisted in bitter resentment. She lowers her blade, sparing him out of a grudging respect for your guidance. Korus slumps, defeated and humiliated.`,
+        choices: [
+            { text: "Look at the throne.", next: "act3_crown_obsession" }
+        ]
+    },
+
+    act3_kill_korus: {
+        text: `You raise your weapon to finish the Overlord yourself, but Aurae suddenly blocks your strike with her own blade. 
+        
+        "No," she says, her voice trembling but firm. "He is my blood. I won't let you butcher him while he's defenseless." You lower your weapon, frustrated but yielding.`,
+        choices: [
+            { text: "Look at the throne.", next: "act3_crown_obsession" }
+        ]
+    },
+
+    act3_crown_obsession: {
+        text: `As Korus bleeds on the floor, Aurae's gaze drifts to the dark, jagged iron Crown of Tazak that has rolled from his head. The crux of his power. 
+        
+        She walks toward it, her breathing ragged. "My whole life... everyone lied to me."`,
+        choices: [
+            { text: "Aurae, step away from the crown.", next: "act3_aurae_rant1" }
+        ]
+    },
+
+    act3_aurae_rant1: {
+        text: `She doesn't listen. She picks it up. "My mother called me a monster behind closed doors. Hyacinth locked me away for 'my own safety'. And my father... is the literal King of the Damned."
+        
+        The dark metal of the crown begins to glow, resonating with the turbulent emotions inside her.`,
+        choices: [
+            { text: "It's not your fault. Put it down.", next: "act3_aurae_rant2" }
+        ]
+    },
+
+    act3_aurae_rant2: {
+        text: `"It is incredibly unfair!" she screams, tears of black ichor beginning to fall from her eyes. "I am a freak because of them! Why should I be the one to suffer?"
+        
+        The personification of Chaos—the raw, post-apocalyptic energy of the world—surges into her. With a feral, unhinged scream, she places the Crown of Tazak upon her head. The room explodes with dark magic. She is no longer Princess Aurae. She is a god.`,
+        choices: [
+            { 
+                text: "Survive her wrath. (Final Boss Combat)", 
+                onClick: () => { triggerCombatTutorial("aurae_boss", "act3_aurae_defeated"); } 
+            }
+        ]
+    },
+
+    act3_aurae_defeated: {
+        text: `The sheer force of your final strike knocks the Crown of Tazak from her head. Aurae collapses to the ground, the chaotic energy draining from her body. 
+        
+        The throne room is dead silent. Queen Valoria and Hyacinth have broken free, staring at the broken form of the girl they failed. 
+        
+        What do you do?`,
+        choices: [
+            { text: "(High Karma) Break the crown and forgive her.", reqText: "Karma 70+", condition: () => player.playerKar >= 70, next: "act3_ending_high" },
+            { text: "(Mid Karma) End her suffering. Kill her.", next: "act3_ending_mid" },
+            { text: "(Low Karma) Take the crown and ask her to rule.", reqText: "Karma < 40", condition: () => player.playerKar < 40, next: "act3_ending_low" }
+        ]
+    },
+
+    act3_ending_high: {
+        text: `You bring your weapon down on the Crown of Tazak, shattering the iron into dust. You kneel beside Aurae, offering her your hand. "It's over," you say softly.
+        
+        With the crown destroyed, the dark magic holding the Damned together unravels. Across the kingdom, the cursed begin to heal. The apocalypse is averted, and a new era of genuine healing begins for both the kingdom and its fractured royal family.
+        
+        YOU HAVE ACHIEVED THE GOOD ENDING.`,
+        choices: []
+    },
+
+    act3_ending_mid: {
+        text: `She is too dangerous to be left alive. With a heavy heart, you drive your blade through Aurae's chest. 
+        
+        Queen Valoria falls to her knees in somber grief, and Hyacinth turns her face away. Korus watches the death of his daughter, deeply regretful despite his monstrous nature. The threat is gone, but the kingdom is hollow.
+        
+        YOU HAVE ACHIEVED THE NEUTRAL ENDING.`,
+        choices: []
+    },
+
+    act3_ending_low: {
+        text: `You pick up the crown. Instead of breaking it, you look down at Aurae. "Why fight them," you whisper, "when we can rule them?"
+        
+        Aurae looks up, a twisted smile forming on her face. She takes the crown, placing it back on her head. She channels her magic, turning you into her Damned Consort. Korus is mercilessly executed by her new power.
+        
+        She turns to her mother and sister, trapped in the corner. "What should we do with them, my Consort?"`,
+        choices: [
+            { text: "Infect them. They will serve as our figureheads.", next: "act3_rule_infect" },
+            { text: "Kill them. The old world dies today.", next: "act3_rule_kill" }
+        ]
+    },
+
+    act3_rule_infect: {
+        text: `You unleash the plague upon Valoria and Hyacinth. Their minds break, turning them into loyal, mindless puppets. You and Aurae rule the world side by side from the shadows, using the royal family as your undisputed figureheads. 
+        
+        The world falls to Chaos.
+        
+        YOU HAVE ACHIEVED THE DARK ENDING.`,
+        choices: []
+    },
+
+    act3_rule_kill: {
+        text: `You execute the Queen and the Crown Princess without a second thought. With the Imperius bloodline eradicated and Korus dead, there is no one left to oppose you. 
+        
+        You and Aurae ascend the throne together, blanketing the world in a new, eternal dark age. 
+        
+        YOU HAVE ACHIEVED THE DARK ENDING.`,
+        choices: []
+    }
+};
+
+
+
+//////////////////////////
+// ENGINE
+//////////////////////////
+let currentNode = "start";
+const storyEl = document.getElementById("story");
+const choicesEl = document.getElementById("choices");
+const statsEl = document.getElementById("stats");
+
+function updateStats() {
+    statsEl.innerHTML = `
+        <div><b>HP:</b> ${player.playerHealth}/${player.maxHealth}</div>
+        <div><b>Karma:</b> ${player.playerKar}</div>
+        <div><b>Strength:</b> ${player.playerStr}</div>
+        <div><b>Intelligence:</b> ${player.playerInt}</div>
+        <div><b>Dexterity:</b> ${player.playerDex}</div>
+        <div><b>Charisma:</b> ${player.playerCha}</div>
+        <div><b>Gold:</b> ${player.playerGold}</div>
+    `;
+}
+
+function loadNode(id) {
+    currentNode = id;
+    const node = STORY[id];
+    
+    if(node.onEnter) {
+        node.onEnter();
+    }
+
+    storyEl.innerHTML = node.text;
+    choicesEl.innerHTML = "";
+    updateStats();
+
+    if (node.choices) {
+        node.choices.forEach(choice => {
+            // Check for exclusive conditions. If the condition exists and returns false, skip rendering.
+            if (choice.condition && !choice.condition()) return;
+
+            let btn = document.createElement("button");
+            btn.className = "choice-btn";
+            
+            // Add a visual indicator for stat-locked or exclusive choices
+            let prefix = choice.reqText ? `<span style="color:#c42020; font-size:12px;">[${choice.reqText}]</span> ` : "";
+            btn.innerHTML = prefix + choice.text;
+            
+            btn.onclick = () => {
+                if (choice.effects) {
+                    for (let stat in choice.effects) {
+                        player[stat] += choice.effects[stat];
+                    }
+                }
+                if (choice.onClick) {
+                    choice.onClick();
+                } else if (choice.next) {
+                    loadNode(choice.next);
+                }
+            };
+            choicesEl.appendChild(btn);
+        });
+    }
+}
+
+// Initial load
+updateStats();
+loadNode("start");
+
+</script>
+
+</body></html>
