@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input to Output</title>
+
+  <style>
+
+    body {
+      background-color: #664d6a;
+      font-family: Arial, sans-serif;
+      color: aliceblue;
+      margin: 0;
+      
+      line-height: 1.5;
+    }
+
+    .game-screen {
+      width: 100vw;
+      height: 100vh;
+
+      margin: 0 auto;
+
+      background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTn03w2YmYpw8cBrQDHR0Je6t46m0gag0uyQ7RlV3niALePBRxPULJ-LT1&s=10");
+
+      background-size: 100vw auto;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+
+      padding: 40px;
+      box-sizing: border-box;
+
+      border-radius: 15px;
+    }
+
+    h1 {
+      color: #45BFBF;
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+
+    .output-box {
+      background-color: #333333;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      min-height: 70px;
+    }
+
+    #text {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    button {
+      padding: 12px 18px;
+      margin-right: 10px;
+      background-color: #0C7D74;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: aliceblue;
+      font-weight: bold;
+      cursor: pointer
+     
+    }
+
+    button:hover {
+      background-color: #11998e;
+    }
+    
+    .status {
+      padding: 12px 18px;
+      margin-right: 10px;
+      background-color: #333333;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: aliceblue;
+      margin-top: 24px;
+      
+    }
+    #stattext {
+      font-size: 20px;
+      margin: 0;
+      
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <div class="game-screen">
+
+    <p style="margin-bottom: 0;">
+      <strong>PROGRAMMING INTRO - CODING A GAME:</strong>
+    </p>
+
+    <h1>Survive Social Anxiety!</h1>
+
+    <div class="output-box">
+      <p id="text">Welcome to Survive Social Anxiety!</p>
+    </div>
+
+    <button id="btnA">Play</button>
+    <button id="btnB">Don't Play</button>
+    <br>
+    <div class="status">
+      <p id="stattext">Confidence: 50<br>Anxiety: 50<br>Social Skills: 1</p>
+    </div>
+
+  </div>
+
+  <script>
+let outputText = document.getElementById("text");
+let buttonA = document.getElementById("btnA");
+let buttonB = document.getElementById("btnB");
+let stattext = document.getElementById("stattext");
+
+let confidence = 50;
+let anxiety = 50;
+let socialSkills = 1;
+let sceneNumber = 0;
+
+
+// ==========================================
+// STATS
+// ==========================================
+
+function updateStats() {
+
+    stattext.innerHTML =
+        "Confidence: " + confidence +
+        "<br>Anxiety: " + anxiety +
+        "<br>Social Skills: " + socialSkills;
+}
+
+
+function add() {
+
+    confidence = confidence + 10;
+    anxiety = anxiety - 10;
+    socialSkills = socialSkills + 1;
+
+    updateStats();
+}
+
+
+function subtract() {
+
+    confidence = confidence - 10;
+    anxiety = anxiety + 10;
+
+    updateStats();
+}
+
+
+// ==========================================
+// LOADING / SCENARIO FUNCTION
+// ==========================================
+
+function text(scene, scenarioText, buttonAText, buttonBText) {
+
+    buttonA.style.visibility = "hidden";
+    buttonB.style.visibility = "hidden";
+
+    outputText.innerHTML =
+        `Scenario: ${scene}<br>Loading`;
+
+    let dots = 0;
+
+    let loadingAnimation = setInterval(() => {
+
+        dots++;
+
+        if (dots > 3) {
+            dots = 1;
+        }
+
+        outputText.innerHTML =
+            `Scenario: ${scene}<br>Loading${".".repeat(dots)}`;
+
+    }, 500);
+
+
+    setTimeout(() => {
+
+        clearInterval(loadingAnimation);
+
+        outputText.textContent = scenarioText;
+
+        buttonA.textContent = buttonAText;
+        buttonB.textContent = buttonBText;
+
+        buttonA.style.visibility = "visible";
+        buttonB.style.visibility = "visible";
+
+    }, 3000);
+}
+
+
+// ==========================================
+// SOCIAL BUDDY
+// ==========================================
+
+function socialBuddy(SBT) {
+
+    outputText.textContent = SBT;
+
+    buttonA.textContent = "Next";
+    buttonA.style.visibility = "visible";
+
+    buttonB.style.visibility = "hidden";
+}
+
+
+// ==========================================
+// RESULTS
+// ==========================================
+
+function showResults() {
+
+    // Hide buttons first
+    buttonA.style.visibility = "hidden";
+    buttonB.style.visibility = "hidden";
+
+
+    // Work out result
+    let score = confidence + (socialSkills * 10) - anxiety;
+
+    let resultTitle;
+    let resultDescription;
+
+
+    if (score >= 80) {
+
+        resultTitle = "THE SOCIAL EXPLORER";
+
+        resultDescription =
+            "You were willing to take chances throughout the day. " +
+            "You didn't always feel comfortable, but you kept going. " +
+            "You discovered that taking the first step can sometimes " +
+            "be easier than your anxiety makes it seem.";
+
+    }
+
+    else if (score >= 50) {
+
+        resultTitle = "THE QUIET ACHIEVER";
+
+        resultDescription =
+            "You didn't need to be the loudest person in the room. " +
+            "You made thoughtful choices and found ways to participate " +
+            "that worked for you. Small steps can still be big achievements.";
+
+    }
+
+    else if (score >= 20) {
+
+        resultTitle = "THE BRAVE BEGINNER";
+
+        resultDescription =
+            "Today wasn't always easy, but you kept trying. " +
+            "You learned that confidence doesn't always have to come first. " +
+            "Sometimes confidence grows after you take the first step.";
+
+    }
+
+    else {
+
+        resultTitle = "THE OBSERVER";
+
+        resultDescription =
+            "You spent a lot of the day observing what was happening around you. " +
+            "Some situations felt difficult, but you still made it through the " +
+            "school day. There are always more chances to try something different.";
+
+    }
+
+
+    // Make progress bars
+    let confidenceBar =
+        "█".repeat(Math.max(0, Math.min(10, Math.round(confidence / 10)))) +
+        "░".repeat(Math.max(0, 10 - Math.round(confidence / 10)));
+
+    let anxietyBar =
+        "█".repeat(Math.max(0, Math.min(10, Math.round(anxiety / 10)))) +
+        "░".repeat(Math.max(0, 10 - Math.round(anxiety / 10)));
+
+    let socialBar =
+        "█".repeat(Math.max(0, Math.min(10, socialSkills))) +
+        "░".repeat(Math.max(0, 10 - Math.min(10, socialSkills)));
+
+
+    // Display report card
+    outputText.innerHTML =
+
+        "<strong>╔══════════════════════════╗</strong><br>" +
+        "<strong>       SCHOOL REPORT</strong><br>" +
+        "<strong>╚══════════════════════════╝</strong><br><br>" +
+
+        "<strong>CONFIDENCE</strong><br>" +
+        confidenceBar + " " + confidence + "<br><br>" +
+
+        "<strong>ANXIETY</strong><br>" +
+        anxietyBar + " " + anxiety + "<br><br>" +
+
+        "<strong>SOCIAL SKILLS</strong><br>" +
+        socialBar + " " + socialSkills + "<br><br>" +
+
+        "<strong>SCENARIOS COMPLETED</strong><br>" +
+        "4 / 4<br><br>" +
+
+        "<strong>YOUR RESULT</strong><br>" +
+        resultTitle + "<br><br>" +
+
+        resultDescription;
+
+
+    // Change button
+    buttonA.textContent = "Play Again";
+    buttonA.style.visibility = "visible";
+}
+
+
+// ==========================================
+// BUTTON A
+// ==========================================
+
+buttonA.onclick = function () {
+
+
+    // ======================================
+    // START GAME
+    // ======================================
+
+    if (sceneNumber === 0) {
+
+        let dots = 0;
+
+        outputText.innerHTML =
+            "Survive School<br>Loading";
+
+        let startLoadingAnimation = setInterval(() => {
+
+            dots++;
+
+            if (dots > 3) {
+                dots = 1;
+            }
+
+            outputText.innerHTML =
+                `Survive School<br>Loading${".".repeat(dots)}`;
+
+        }, 500);
+
+
+        sceneNumber = 0.5;
+
+        buttonA.textContent = "";
+        buttonB.textContent = "";
+
+        buttonA.style.visibility = "hidden";
+        buttonB.style.visibility = "hidden";
+
+
+        setTimeout(() => {
+
+            clearInterval(startLoadingAnimation);
+
+            outputText.textContent =
+                "You have been paired up with a Social Buddy. " +
+                "Social Buddy will guide you through social situations.";
+
+            buttonA.textContent = "Next";
+            buttonA.style.visibility = "visible";
+
+        }, 3000);
+    }
+
+
+    // ======================================
+    // FIRST SCENARIO
+    // ======================================
+
+    else if (sceneNumber === 0.5) {
+
+        text(
+
+            "Walking into a class",
+
+            "You arrive a few minutes late. As you open the classroom door, " +
+            "everyone glances towards you. Your heart starts racing and your " +
+            "mind tells you that everyone is judging you for being late. You will...",
+
+            "Walk in, smile at the teacher, and quietly take a seat",
+
+            "Pretend you forgot something and leave the classroom"
+
+        );
+
+        sceneNumber = 1;
+    }
+
+
+    // ======================================
+    // GROUP WORK
+    // ======================================
+
+    else if (sceneNumber === 1) {
+
+        add();
+
+        text(
+
+            "Group work",
+
+            "The teacher announces and instructs everyone to find a partner. " +
+            "Everyone starts moving around the room while you stay frozen, " +
+            "worried that nobody will want to work with you. You will...",
+
+            "Walk up to someone and ask to join their group",
+
+            "Stay silent and hope the teacher notices"
+
+        );
+
+        sceneNumber = 2;
+    }
+
+
+    // ======================================
+    // SOCIAL BUDDY 1 → GROUP WORK
+    // ======================================
+
+    else if (sceneNumber === 1.5) {
+
+        text(
+
+            "Group work",
+
+            "The teacher announces and instructs everyone to find a partner. " +
+            "Everyone starts moving around the room while you stay frozen, " +
+            "worried that nobody will want to work with you. You will...",
+
+            "Walk up to someone and ask to join their group",
+
+            "Stay silent and hope the teacher notices"
+
+        );
+
+        sceneNumber = 2;
+    }
+
+
+    // ======================================
+    // ANSWERING QUESTION
+    // ======================================
+
+    else if (sceneNumber === 2) {
+
+        add();
+
+        text(
+
+            "Answering a question",
+
+            "The teacher asks a question and you know the answer. Your hand " +
+            "wants to go up, but your thoughts keep saying what if I'm wrong. " +
+            "You will...",
+
+            "Raise your hand and answer",
+
+            "Stay quiet even though you know it"
+
+        );
+
+        sceneNumber = 3;
+    }
+
+
+    // ======================================
+    // SOCIAL BUDDY 2 → ANSWERING QUESTION
+    // ======================================
+
+    else if (sceneNumber === 2.5) {
+
+        text(
+
+            "Answering a question",
+
+            "The teacher asks a question and you know the answer. Your hand " +
+            "wants to go up, but your thoughts keep saying what if I'm wrong. " +
+            "You will...",
+
+            "Raise your hand and answer",
+
+            "Stay quiet even though you know it"
+
+        );
+
+        sceneNumber = 3;
+    }
+
+
+    // ======================================
+    // LUNCH BREAK
+    // ======================================
+
+    else if (sceneNumber === 3) {
+
+        add();
+
+        text(
+
+            "Lunch Break",
+
+            "You notice a table with people you know, but there is only one " +
+            "empty seat. You wonder if they'd think it's weird if you joined them. " +
+            "You will...",
+
+            "Ask 'mind if I sit here?'",
+
+            "Go to the library because it feels safer"
+
+        );
+
+        sceneNumber = 4;
+    }
+
+
+    // ======================================
+    // SOCIAL BUDDY 3 → LUNCH
+    // ======================================
+
+    else if (sceneNumber === 3.5) {
+
+        text(
+
+            "Lunch Break",
+
+            "You notice a table with people you know, but there is only one " +
+            "empty seat. You wonder if they'd think it's weird if you joined them. " +
+            "You will...",
+
+            "Ask 'mind if I sit here?'",
+
+            "Go to the library because it feels safer"
+
+        );
+
+        sceneNumber = 4;
+    }
+
+
+    // ======================================
+    // RESULTS
+    // ======================================
+
+    else if (sceneNumber === 4.5||sceneNumber === 4) {
+
+        showResults();
+
+        sceneNumber = 5;
+    }
+
+
+    // ======================================
+    // PLAY AGAIN
+    // ======================================
+
+    else if (sceneNumber === 5) {
+
+        confidence = 50;
+        anxiety = 50;
+        socialSkills = 1;
+
+        sceneNumber = 0;
+
+        updateStats();
+
+        outputText.textContent =
+            "Welcome to Survive Social Anxiety!";
+
+        buttonA.textContent = "Play";
+        buttonB.textContent = "Don't Play";
+
+        buttonA.style.visibility = "visible";
+        buttonB.style.visibility = "visible";
+    }
+
+};
+
+
+// ==========================================
+// BUTTON B
+// ==========================================
+
+buttonB.onclick = function () {
+
+
+    // ======================================
+    // DON'T PLAY
+    // ======================================
+
+    if (sceneNumber === 0) {
+
+        let dots = 0;
+
+        outputText.innerHTML =
+            "Nope, you're still playing my game 😂<br>Loading";
+
+        let dontPlayLoadingAnimation = setInterval(() => {
+
+            dots++;
+
+            if (dots > 3) {
+                dots = 1;
+            }
+
+            outputText.innerHTML =
+                `Nope, you're still playing my game 😂<br>Loading${".".repeat(dots)}`;
+
+        }, 500);
+
+
+        sceneNumber = 0.5;
+
+        buttonA.textContent = "";
+        buttonB.textContent = "";
+
+        buttonA.style.visibility = "hidden";
+        buttonB.style.visibility = "hidden";
+
+
+        setTimeout(() => {
+
+            clearInterval(dontPlayLoadingAnimation);
+
+            outputText.textContent =
+                "You have been paired up with a Social Buddy. " +
+                "Social Buddy will guide you through social situations.";
+
+            buttonA.textContent = "Next";
+            buttonA.style.visibility = "visible";
+
+        }, 3000);
+    }
+
+
+    // ======================================
+    // FIRST SCENARIO
+    // ======================================
+
+    else if (sceneNumber === 0.5) {
+
+        text(
+
+            "Walking into a class",
+
+            "You arrive a few minutes late. As you open the classroom door, " +
+            "everyone glances towards you. Your heart starts racing and your " +
+            "mind tells you that everyone is judging you for being late. You will...",
+
+            "Walk in, smile at the teacher, and quietly take a seat",
+
+            "Pretend you forgot something and leave the classroom"
+
+        );
+
+        sceneNumber = 1;
+    }
+
+
+    // ======================================
+    // SOCIAL BUDDY 1
+    // ======================================
+
+    else if (sceneNumber === 1) {
+
+        socialBuddy(
+
+            "Social Buddy: Your brain assumed everyone was judging you, " +
+            "but most people only looked because the door opened. Within " +
+            "seconds, they were thinking about their own work again. Avoiding " +
+            "the classroom might make you feel better now, but it can make " +
+            "walking in feel scarier next time."
+
+        );
+
+        sceneNumber = 1.5;
+
+        subtract();
+    }
+
+
+    // ======================================
+    // SOCIAL BUDDY 2
+    // ======================================
+
+    else if (sceneNumber === 2) {
+
+        socialBuddy(
+
+            "Social Buddy: Most students are focused on finding someone " +
+            "to work with, not judging who asks. Taking the first step can " +
+            "feel scary, but it often works out better than waiting."
+
+        );
+
+        sceneNumber = 2.5;
+
+        subtract();
+    }
+
+
+    // ======================================
+    // SOCIAL BUDDY 3
+    // ======================================
+
+    else if (sceneNumber === 3) {
+
+        socialBuddy(
+
+            "Social Buddy: Everyone gets answers wrong sometimes, " +
+            "that's how learning works. Most classmates won't remember " +
+            "one mistake, but you'll remember being brave enough to try."
+
+        );
+
+        sceneNumber = 3.5;
+
+        subtract();
+    }
+
+
+    // ======================================
+    // SOCIAL BUDDY 4
+    // ======================================
+
+    else if (sceneNumber === 4) {
+
+        socialBuddy(
+
+            "Social Buddy: Taking quiet time is perfectly okay when you " +
+            "need it. But if you are hiding because you feel afraid of being " +
+            "judged, anxiety gets to make that decision instead of you."
+
+        );
+
+        sceneNumber = 4.5;
+
+        subtract();
+    }
+
+};
+
+
+// ==========================================
+// INITIAL STATS
+// ==========================================
+
+updateStats();
+</script>
+
+</body>
+
+</html>
