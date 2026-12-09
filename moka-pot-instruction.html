@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to make coffee with a moka pot</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF0EB;--panel:#F9FBF8;--ink:#13292B;--muted:#4A6163;--line:#C5CFCB;--ember:#D9481F;--ok:#2B7A57;--warn:#B3261E;--caut:#9A6A00;--pot:#AEB9BB;--potd:#85949A;--cav:#DDE5E2;--water:#5FA3C7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1819;--panel:#142427;--ink:#E4ECE8;--muted:#9DB0B0;--line:#284044;--ember:#FF7A4D;--ok:#5CC99A;--warn:#FF8A80;--caut:#E8B84A;--pot:#6E7F83;--potd:#4F6166;--cav:#0B1314;--water:#4B8DB3}}
+:root[data-theme="dark"]{--bg:#0D1819;--panel:#142427;--ink:#E4ECE8;--muted:#9DB0B0;--line:#284044;--ember:#FF7A4D;--ok:#5CC99A;--warn:#FF8A80;--caut:#E8B84A;--pot:#6E7F83;--potd:#4F6166;--cav:#0B1314;--water:#4B8DB3}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 'Newsreader',Georgia,serif}
+h1,h2,h3,.ui{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:0 20px 64px}
+header{padding:48px 0 24px}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:.95;letter-spacing:-.03em;font-weight:800;margin:0 0 18px;max-width:11em}
+.lede{max-width:34em;font-size:1.2rem;color:var(--muted);margin:0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;margin:64px 0 12px;line-height:1.1}
+h3{font-size:1.1rem;margin:0 0 6px}
+p{margin:0 0 12px;max-width:36em}
+.sim{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:12px}
+@media(max-width:780px){.sim{grid-template-columns:1fr;padding:16px}}
+svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-direction:column;gap:18px}
+.ui{font-size:.95rem}
+label.row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+output{font-weight:500;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--ember);height:28px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.btn,.q button{font:600 .95rem 'Bricolage Grotesque',system-ui,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn.go{background:var(--ember);border-color:var(--ember);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.track{position:relative;padding-bottom:28px}
+.tick{position:absolute;left:84%;top:26px;font-size:.78rem;color:var(--warn);transform:translateX(-50%);white-space:nowrap}
+.tick:before{content:"";position:absolute;left:50%;top:-8px;height:7px;border-left:2px solid var(--warn)}
+.phase{border-left:4px solid var(--ember);padding:4px 0 4px 14px;min-height:5.2em}
+.phase b{font-family:'Bricolage Grotesque',sans-serif}
+.gauge{height:10px;background:var(--cav);border-radius:6px;overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--ember);width:0;transition:width .15s}
+.stats{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem}
+.stats span b{display:block;font-size:1.3rem;font-family:'Bricolage Grotesque',sans-serif}
+.verdict{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:780px){.verdict{grid-template-columns:1fr}}
+.verdict ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.verdict li{padding-left:22px;position:relative;font-size:.98rem;line-height:1.45}
+.verdict li:before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--c,var(--ok))}
+.s1{--c:var(--caut)}.s2{--c:var(--warn)}
+.head{font:800 1.5rem/1.15 'Bricolage Grotesque',sans-serif;margin:0 0 10px}
+.taste{position:relative;height:12px;border-radius:6px;margin:26px 0 6px;background:linear-gradient(90deg,#d8c26a,#6fae7f 50%,#4a2a17)}
+.taste i{position:absolute;top:-5px;width:6px;height:22px;background:var(--ink);border-radius:3px;transform:translateX(-50%);transition:left .2s}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:16px}
+@media(max-width:780px){.cols{grid-template-columns:1fr}}
+.cols div{border-top:3px solid var(--ink);padding-top:12px}
+.cols p{font-size:1rem;margin:0 0 8px}
+.cols strong{font-family:'Bricolage Grotesque',sans-serif}
+ol.steps{list-style:none;counter-reset:s;padding:0;max-width:40em}
+ol.steps li{counter-increment:s;display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+ol.steps li:before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 .95rem 'Bricolage Grotesque',sans-serif}
+ol.steps li.done{color:var(--muted);text-decoration:line-through}
+ol.steps li.done:before{background:var(--ok);border-color:var(--ok);color:#fff}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;max-width:40em}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:left;margin-bottom:8px}
+.q button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.q button.wrong{border-color:var(--warn);color:var(--warn)}
+.fb{font-size:.98rem;color:var(--muted);margin:4px 0 0}
+.note{background:var(--panel);border-left:4px solid var(--warn);padding:12px 16px;max-width:40em;border-radius:0 10px 10px 0;font-size:1rem}
+.bub{animation:rise 2.4s linear infinite;opacity:0}
+.puff{animation:puff 1.4s ease-out infinite}
+.fl{animation:fl .5s ease-in-out infinite alternate}
+@keyframes rise{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-34px);opacity:0}}
+@keyframes puff{0%{transform:translateY(0) scale(.6);opacity:.9}100%{transform:translateY(-22px) scale(1.4);opacity:0}}
+@keyframes fl{from{transform:scaleX(1)}to{transform:scaleX(.9)}}
+@media(prefers-reduced-motion:reduce){.bub,.puff,.fl{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>How to make coffee with a moka pot</h1>
+<p class="lede">A moka pot is a cheap way to make coffee and works without electricity, for example on a camp stove. Use the pot below to see what happens inside it.</p>
+</header>
+
+<section aria-labelledby="simh">
+<h2 id="simh" style="margin-top:8px">Try the pot</h2>
+<p>Press <b>Brew</b> to watch a full brew, or drag the progress slider. Change the water, heat and grind to see how each one affects the coffee.</p>
+<div class="sim">
+<div>
+<svg viewBox="0 0 300 400" role="img" aria-label="Cutaway of a moka pot showing water rising through the grounds into the top chamber">
+<g class="fl" id="flame" style="transform-origin:150px 392px"><path d="M150 392C122 374 132 358 150 336C168 358 178 374 150 392Z" fill="#E4572E"/><path d="M118 392C100 380 108 368 118 354C128 368 134 380 118 392Z" fill="#F08A3C"/><path d="M182 392C166 380 172 368 182 354C192 368 200 380 182 392Z" fill="#F08A3C"/><path d="M150 392C138 382 144 374 150 364C156 374 162 382 150 392Z" fill="#FFD27A"/></g>
+<rect x="84" y="390" width="132" height="6" rx="3" fill="#555"/>
+<rect x="56" y="337" width="188" height="5" rx="2" fill="#555"/>
+<path d="M216 90h30q16 0 16 16v66q0 16-16 16h-30" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+<path d="M70 250L230 250L236 328Q236 336 228 336L72 336Q64 336 64 328Z" fill="var(--pot)"/>
+<rect x="76" y="252" width="148" height="74" fill="var(--cav)"/>
+<rect id="water" x="76" y="256" width="148" height="70" fill="var(--water)"/>
+<g id="bubbles" style="display:none"><circle class="bub" cx="100" cy="316" r="3" fill="#fff"/><circle class="bub" cx="190" cy="318" r="2.5" fill="#fff" style="animation-delay:.8s"/><circle class="bub" cx="130" cy="320" r="2" fill="#fff" style="animation-delay:1.6s"/><circle class="bub" cx="205" cy="312" r="3" fill="#fff" style="animation-delay:1.2s"/></g>
+<line x1="76" y1="256" x2="224" y2="256" stroke="var(--ember)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="236" cy="262" r="6" fill="var(--ember)"/><text x="246" y="266" font-size="11" fill="var(--ink)" font-family="sans-serif">valve</text>
+<rect x="146" y="250" width="8" height="72" fill="var(--potd)"/>
+<path d="M70 218h160v32H70z" fill="var(--pot)"/>
+<rect x="100" y="222" width="100" height="28" fill="#3a1f10"/><line x1="100" y1="250" x2="200" y2="250" stroke="var(--potd)" stroke-width="3"/>
+<text x="206" y="240" font-size="11" fill="var(--ink)" font-family="sans-serif" opacity="0">.</text>
+<path d="M84 218L84 72Q84 66 90 66L210 66Q216 66 216 72L216 218Z" fill="var(--pot)"/>
+<rect x="90" y="72" width="120" height="146" fill="var(--cav)"/>
+<rect id="coffee" x="90" y="218" width="120" height="0" fill="#2a1409"/>
+<rect id="stream" x="147" y="112" width="6" height="0" fill="#2a1409"/>
+<rect x="146" y="112" width="8" height="110" fill="var(--potd)" opacity=".55"/>
+<rect id="col" x="147" y="222" width="6" height="0" fill="#2a1409"/>
+<rect x="138" y="106" width="24" height="6" rx="2" fill="var(--potd)"/>
+<path d="M82 66L82 56Q82 50 88 50L212 50Q218 50 218 56L218 66Z" fill="var(--potd)"/>
+<g id="puffs" style="display:none"><circle class="puff" cx="146" cy="100" r="7" fill="#fff" opacity=".8"/><circle class="puff" cx="156" cy="100" r="6" fill="#fff" style="animation-delay:.5s"/><circle class="puff" cx="150" cy="100" r="5" fill="#fff" style="animation-delay:.9s"/></g>
+</svg>
+</div>
+<div class="ctl">
+<div><label class="row" for="w">Water level <output id="wo"></output></label><input id="w" type="range" min="40" max="110" value="95"><div class="scale"><span>Low</span><span>Valve line</span><span>Too high</span></div></div>
+<div><label class="row" for="h">Heat <output id="ho"></output></label><input id="h" type="range" min="1" max="5" value="3" step="1"></div>
+<div><span class="row ui" style="display:flex;font-weight:700;margin-bottom:6px">Grind</span><div class="seg" id="g"><button data-g="1">Fine</button><button data-g="2" aria-pressed="true">Medium-fine</button><button data-g="3">Coarse</button></div></div>
+<div class="track"><label class="row" for="p">Brew progress <output id="po"></output></label><input id="p" type="range" min="0" max="100" value="0"><span class="tick ui">take it off here</span></div>
+<div style="display:flex;gap:10px"><button class="btn go" id="play">Brew</button><button class="btn" id="reset">Reset</button></div>
+<div class="gauge" aria-hidden="true"><i id="gb"></i></div>
+<div class="stats ui"><span>Extra pressure<b id="pr">0.0 bar</b></span><span>Brew time<b id="tm">0:00</b></span><span>Coffee in cup<b id="ml">0 ml</b></span></div>
+<div class="phase" id="phase" aria-live="polite"></div>
+</div>
+<div class="verdict">
+<div><p class="head" id="head"></p><div class="taste" aria-hidden="true"><i id="tm2"></i></div><div class="scale"><span>Sour, thin</span><span>Balanced</span><span>Bitter, burnt</span></div></div>
+<ul id="tips"></ul>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="why">
+<h2 id="why">Why the water goes up</h2>
+<p>The bottom chamber is sealed. When it heats, the air and steam above the water expand and press down on the water’s surface. The water has one way out: the tube, which leads up through the coffee and into the top chamber.</p>
+<p>The coffee puck resists the flow, so pressure builds to about one extra bar before the water gets through. That’s roughly a seventh of what an espresso machine uses, which is why moka coffee is strong but not espresso. The brew ends when the water runs low and steam, not water, reaches the tube. That’s the gurgle.</p>
+<p class="note"><b class="ui">Safety:</b> the valve on the side of the bottom chamber releases steam if the pressure climbs too high. Keep the water below it so it can’t get blocked.</p>
+</section>
+
+<section aria-labelledby="pick">
+<h2 id="pick">Picking your settings</h2>
+<div class="cols">
+<div><h3>Water: just under the valve</h3><p>Too little and the pot runs dry fast. Above the valve and it can’t vent. Boiled water from a kettle shortens the time on the heat, so the grounds don’t cook.</p></div>
+<div><h3>Heat: low to medium</h3><p>You want a slow, steady build of pressure. On a camp stove, keep the flame under the base. Too hot and the coffee spits and tastes scorched.</p></div>
+<div><h3>Grind: medium-fine</h3><p>Finer than drip, coarser than espresso. Think table salt. Fine clogs and turns bitter. Coarse lets water rush through and tastes sour and weak. Fill the basket level; don’t tamp.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="stop">
+<h2 id="stop">When to take it off the heat</h2>
+<p>Don’t wait for the pot to finish on its own. Watch the lid-open stream: it starts dark and thick, then turns pale and thin. When it goes blond, or you hear the first hiss and gurgle, lift the pot off the heat. Then cool the base for a few seconds with a wet cloth or cold water. This stops the last bitter drops and the spitting.</p>
+<p>Try it in the pot above: set the heat to 5, drag the progress slider past the red mark and see what happens to the coffee.</p>
+</section>
+
+<section aria-labelledby="steps">
+<h2 id="steps">Your first brew, step by step</h2>
+<p class="ui" style="color:var(--muted)">Tap each step as you go. <span id="sc">0 of 8 done</span></p>
+<ol class="steps" id="stl">
+<li>Fill the bottom chamber with water to just under the valve. Hot water is fine.</li>
+<li>Fill the basket with medium-fine grounds. Level it off. Don’t press it down.</li>
+<li>Wipe grounds off the rim and screw the top on firmly. Use a cloth if the base is hot.</li>
+<li>Open the lid and set the pot on low to medium heat, with the handle out of the flame.</li>
+<li>Stay close. Coffee should appear slowly and steadily.</li>
+<li>When the stream turns pale and starts to gurgle, take the pot off the heat.</li>
+<li>Cool the base with a wet cloth or cold water for a few seconds.</li>
+<li>Stir the coffee in the top chamber, pour and enjoy.</li>
+</ol>
+</section>
+
+<section aria-labelledby="chk">
+<h2 id="chk">Check what you’ve learned</h2>
+<div id="quiz"></div>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S={w:95,h:3,g:2,p:0};
+var HN=['','Very low','Low','Medium','High','Very high'];
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+function model(){
+var res=[0,1.5,1,.6][S.g],hf=.4+.3*S.h,r=hf/res;
+var T=330*(S.w/100)/Math.pow(r,.7);
+var b=cl((1.2-r)/.8,-1,1)+(S.h>=4?(S.h-3)*.2:0);
+var peak=.6*res+.15*S.h;
+return{r:r,T:T,b:cl(b,-1,1),peak:peak}
+}
+function mix(a,b,t){return Math.round(a+(b-a)*t)}
+function render(){
+var m=model(),p=S.p,q=cl(p/.9,0,1);
+var wh=Math.min(74,70*S.w/100),rem=wh*(1-q),pushed=wh*q;
+$('water').setAttribute('y',326-rem);$('water').setAttribute('height',rem);
+var ch=cl(pushed*1.25,0,100);
+var t=cl((p-.7)/.3,0,1),c='rgb('+mix(42,196,t)+','+mix(20,142,t)+','+mix(9,74,t)+')';
+$('coffee').setAttribute('y',218-ch);$('coffee').setAttribute('height',ch);$('coffee').setAttribute('fill',c);
+var on=p>.04&&p<.9;
+var sy=218-ch;$('stream').setAttribute('y',112);$('stream').setAttribute('height',on?Math.max(0,sy-112):0);$('stream').setAttribute('fill',c);
+$('bubbles').style.display=(p>.02&&p<.93)?'':'none';
+$('puffs').style.display=p>=.88?'':'none';
+$('flame').style.transform='scaleY('+(.35+.13*S.h)+')';
+var pr=p<.06?m.peak*p/.06:(p<.9?m.peak:m.peak*Math.max(.1,1-(p-.9)/.1*.8));
+if(p===0)pr=0;
+$('pr').textContent=pr.toFixed(1)+' bar';$('gb').style.width=cl(pr/1.6*100,0,100)+'%';
+var sec=Math.round(p*m.T);$('tm').textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2);
+$('ml').textContent=Math.round(S.w/100*150*.9*q)+' ml';
+$('po').textContent=Math.round(p*100)+'%';
+$('wo').textContent=S.w+'%'+(S.w>100?' (too high)':'');
+$('ho').textContent=HN[S.h];
+var ph;
+if(p===0)ph='<b>Cold pot.</b> Press Brew, or drag the progress slider.';
+else if(p<.1)ph='<b>Pressure builds.</b> Heated air and steam expand above the water and push down on it. The only way out is up the tube.';
+else if(p<.8)ph='<b>Brewing.</b> Pressure forces water up the tube, through the grounds and out of the column. The stream is dark and thick.';
+else if(p<.9)ph='<b>Almost done.</b> The stream is turning pale and thin. The water is nearly gone. Take the pot off the heat now.';
+else ph='<b>Gurgling.</b> Steam is blowing through the tube instead of water. Any coffee made now tastes burnt, so cool the base.';
+$('phase').innerHTML=ph;
+verdict(m);
+}
+function verdict(m){
+var tips=[],st=0,msg='';
+var w=S.w,h=S.h,g=S.g;
+function add(s,t){tips.push([s,t]);if(s>st){st=s;msg=t}}
+if(w>100)add(2,'Water is above the safety valve. Steam can’t vent, so the pot isn’t safe. Pour some out.');
+else if(w<65)add(1,'Water is very low. You’ll get a tiny cup and the pot runs dry quickly.');
+else add(0,'Water is just under the valve. Good.');
+if(h===5)add(2,'Heat is far too high. The pot will spit and the coffee tastes scorched.');
+else if(h===4)add(1,'Hot. It works, but watch closely and take it off early.');
+else if(h===1)add(1,'Very low heat. It may take 8 minutes or more and taste flat.');
+else add(0,'Low to medium heat builds pressure steadily. Good.');
+if(g===1)add(1,'Fine grind clogs the puck, so pressure climbs and the coffee turns bitter.');
+else if(g===3)add(1,'Coarse grind lets water rush through. Expect a thin, sour cup.');
+else add(0,'Medium-fine grind gives even resistance. Good.');
+var ul=$('tips');ul.innerHTML='';
+tips.forEach(function(t){var li=document.createElement('li');li.className='s'+t[0];li.textContent=t[1];ul.appendChild(li)});
+var head=st===0?'Balanced brew.':(st===2?msg.split('.')[0]+'.':'Drinkable, but the settings could be better.');
+if(st===0&&Math.abs(m.b)>.45)head='Close, but it will taste '+(m.b>0?'a little bitter.':'a little sour.');
+$('head').textContent=head;
+$('tm2').style.left=(50+m.b*50)+'%';
+}
+var timer=null,last=0;
+function stop(){if(timer){cancelAnimationFrame(timer);timer=null;$('play').textContent='Brew'}}
+function tick(ts){
+var dt=(ts-last)/1000;last=ts;
+S.p=Math.min(1,S.p+dt*20/model().T);
+$('p').value=Math.round(S.p*100);render();
+if(S.p>=1)stop();else timer=requestAnimationFrame(tick)
+}
+$('play').onclick=function(){
+if(timer){stop();return}
+if(S.p>=1)S.p=0;
+$('play').textContent='Pause';last=performance.now();timer=requestAnimationFrame(tick)
+};
+$('reset').onclick=function(){stop();S.p=0;$('p').value=0;render()};
+$('w').oninput=function(){S.w=+this.value;render()};
+$('h').oninput=function(){S.h=+this.value;render()};
+$('p').oninput=function(){stop();S.p=this.value/100;render()};
+var gb=$('g').querySelectorAll('button');
+gb.forEach(function(b){b.onclick=function(){S.g=+b.dataset.g;gb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
+render();
+
+var items=document.querySelectorAll('#stl li');
+items.forEach(function(li){li.tabIndex=0;li.setAttribute('role','checkbox');li.setAttribute('aria-checked','false');
+function tg(){li.classList.toggle('done');li.setAttribute('aria-checked',li.classList.contains('done'));
+$('sc').textContent=document.querySelectorAll('#stl li.done').length+' of 8 done'}
+li.onclick=tg;li.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();tg()}}});
+
+var Q=[
+['What pushes the water up the tube?',['Boiling water bubbles up on its own','Heated air and steam press down on the water and force it up the tube','The lid acts like a suction pump'],1,'Right. The sealed chamber builds pressure, and the tube is the only way out.'],
+['How full should the bottom chamber be?',['To the brim','Just under the safety valve','About a quarter full'],1,'Just under the valve. Above it, steam can’t vent.'],
+['Your coffee brewed in under 3 minutes and tastes sour and watery. What do you change?',['Use a finer grind and a lower heat','Use a coarser grind','Add more water'],0,'Water rushed through. Finer grind and gentler heat slow the flow and extract more.'],
+['The stream turns pale and the pot starts to gurgle. What now?',['Keep it on the heat for a stronger cup','Take it off the heat and cool the base','Turn the heat up to finish quickly'],1,'The water is almost gone. Anything more is steam and burnt coffee.']
+];
+var qz=$('quiz'),score=0,ans=0;
+var res=document.createElement('p');res.className='ui';res.style.fontWeight='700';
+Q.forEach(function(q){
+var d=document.createElement('div');d.className='q';
+var p=document.createElement('p');p.textContent=q[0];d.appendChild(p);
+var fb=document.createElement('p');fb.className='fb';
+var bs=q[1].map(function(t,i){var b=document.createElement('button');b.textContent=t;
+b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;ans++;
+if(i===q[2]){b.classList.add('right');score++;fb.textContent=q[3]}else{b.classList.add('wrong');bs[q[2]].classList.add('right');fb.textContent='Not quite. '+q[3]}
+if(ans===Q.length)res.textContent='You got '+score+' of '+Q.length+(score===Q.length?'. You’re ready to brew.':'. Try the pot again above, then come back.')};
+d.appendChild(b);return b});
+d.appendChild(fb);qz.appendChild(d)});
+qz.appendChild(res);
+})();
+</script>
+</body>
+</html>
